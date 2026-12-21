@@ -2,53 +2,18 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { Crown, Check, X, PhoneCall, Sparkles, ArrowRight, ShieldCheck, CheckCircle2, CreditCard, Lock, QrCode } from 'lucide-react';
+import { Crown, Check, X, PhoneCall, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
-import { useToast } from '@/context/ToastContext';
 
 export default function PrimeMembershipPage() {
-  const router = useRouter();
-  const { user, updateUserLocalState } = useAuth();
-  const { success, error } = useToast();
+  const { user } = useAuth();
 
   const [selectedPlan, setSelectedPlan] = useState<'free' | 'basic' | 'pro'>('pro');
-  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-  const [paymentStep, setPaymentStep] = useState<'select_method' | 'processing' | 'success'>('select_method');
-  const [paymentMethod, setPaymentMethod] = useState<'upi' | 'card' | 'netbanking'>('upi');
 
   const plans = {
     free: { name: 'Free', price: '₹ 0', original: '', discount: '', limit: 'Max 2 Listings', validity: '1 Year' },
     basic: { name: 'Basic', price: '₹ 199', original: '₹ 398', discount: '50% Off', limit: 'Max 10 Listings', validity: '1 Year' },
     pro: { name: 'Pro', price: '₹ 499', original: '₹ 998', discount: '50% Off', limit: 'Unlimited Listings', validity: '1 Year' },
-  };
-
-  const handleCheckout = () => {
-    if (!user) {
-      error('Please login first to subscribe to GetPlot Prime.');
-      router.push('/login?redirect=/prime');
-      return;
-    }
-    setPaymentStep('select_method');
-    setIsPaymentModalOpen(true);
-  };
-
-  const handleProcessPayment = () => {
-    setPaymentStep('processing');
-    setTimeout(() => {
-      // Activate Prime on User state!
-      const planName = selectedPlan === 'free' ? 'Free' : selectedPlan === 'basic' ? 'Basic' : 'Pro';
-      updateUserLocalState({
-        is_prime: true,
-        prime_plan: planName,
-      });
-
-      setPaymentStep('success');
-      setTimeout(() => {
-        setIsPaymentModalOpen(false);
-        success(`Congratulations ${user?.name}! Your ${planName} Prime Membership is active! 👑`);
-      }, 2000);
-    }, 2200);
   };
 
   return (
@@ -210,13 +175,13 @@ export default function PrimeMembershipPage() {
 
             {/* Action Checkout Button */}
             <div className="flex justify-end">
-              <button
-                onClick={handleCheckout}
+              <Link
+                href="/contact"
                 className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-extrabold text-sm shadow-xl flex items-center justify-center gap-3 transition-all active:scale-[0.98] cursor-pointer"
               >
-                <span>Continue with {plans[selectedPlan].name} ({plans[selectedPlan].price})</span>
+                <span>Ask about {plans[selectedPlan].name} ({plans[selectedPlan].price})</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -242,128 +207,6 @@ export default function PrimeMembershipPage() {
         </div>
       </main>
 
-      {/* RAZORPAY / PAYMENT GATEWAY SIMULATOR MODAL */}
-      {isPaymentModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            onClick={() => setIsPaymentModalOpen(false)}
-            className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs animate-in fade-in"
-          />
-
-          <div className="relative bg-white text-slate-900 rounded-3xl max-w-md w-full z-10 shadow-2xl border border-slate-200 overflow-hidden animate-in zoom-in-95 duration-200">
-            {/* Modal Top Razorpay Bar */}
-            <div className="bg-slate-900 text-white p-5 flex items-center justify-between border-b border-slate-800">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#c026d3] text-white font-black flex items-center justify-center text-xs">
-                  GP
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-200">GetPlot Prime Checkout</div>
-                  <div className="text-[10px] text-slate-400">Order ID: #GP-{Math.floor(100000 + Math.random() * 900000)}</div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="text-sm font-black text-amber-400">{plans[selectedPlan].price}</div>
-                <div className="text-[10px] text-emerald-400 font-bold flex items-center gap-1 justify-end">
-                  <Lock className="w-2.5 h-2.5" /> 256-bit Secure
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Body */}
-            <div className="p-6 space-y-6">
-              {paymentStep === 'select_method' && (
-                <div className="space-y-4">
-                  <div className="p-3 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-between text-xs">
-                    <span className="font-bold text-purple-950">Plan Selected:</span>
-                    <span className="font-black text-[#9333ea] flex items-center gap-1">
-                      <Crown className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                      {plans[selectedPlan].name} Plan ({plans[selectedPlan].price}/Yr)
-                    </span>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold text-slate-700">Choose Payment Method:</label>
-
-                    {/* Method 1: UPI */}
-                    <div
-                      onClick={() => setPaymentMethod('upi')}
-                      className={`p-3.5 rounded-2xl border cursor-pointer flex items-center justify-between text-xs transition-all ${
-                        paymentMethod === 'upi'
-                          ? 'border-[#9333ea] bg-purple-50/60 font-bold'
-                          : 'border-slate-200 hover:border-slate-300'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <QrCode className="w-4 h-4 text-[#9333ea]" />
-                        <span>UPI / GPay / PhonePe / Paytm</span>
-                      </div>
-                      <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${paymentMethod === 'upi' ? 'border-[#9333ea] bg-[#9333ea] text-white' : 'border-slate-300'}`}>
-                        {paymentMethod === 'upi' && <Check className="w-3 h-3 stroke-[3]" />}
-                      </div>
-                    </div>
-
-                    {/* Method 2: Card */}
-                    <div
-                      onClick={() => setPaymentMethod('card')}
-                      className={`p-3.5 rounded-2xl border cursor-pointer flex items-center justify-between text-xs transition-all ${
-                        paymentMethod === 'card'
-                          ? 'border-[#9333ea] bg-purple-50/60 font-bold'
-                          : 'border-slate-200 hover:border-slate-300'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <CreditCard className="w-4 h-4 text-purple-600" />
-                        <span>Credit / Debit Card</span>
-                      </div>
-                      <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${paymentMethod === 'card' ? 'border-[#9333ea] bg-[#9333ea] text-white' : 'border-slate-300'}`}>
-                        {paymentMethod === 'card' && <Check className="w-3 h-3 stroke-[3]" />}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-2 flex justify-end gap-2">
-                    <button
-                      onClick={() => setIsPaymentModalOpen(false)}
-                      className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      onClick={handleProcessPayment}
-                      className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-extrabold text-xs shadow-md transition-all cursor-pointer"
-                    >
-                      Pay {plans[selectedPlan].price} & Activate 👑
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {paymentStep === 'processing' && (
-                <div className="py-8 text-center space-y-4">
-                  <div className="w-12 h-12 rounded-full border-4 border-purple-200 border-t-[#9333ea] animate-spin mx-auto" />
-                  <div className="space-y-1">
-                    <h4 className="text-sm font-black text-slate-900">Processing Payment...</h4>
-                    <p className="text-xs text-slate-500">Communicating with Razorpay gateway. Please do not refresh.</p>
-                  </div>
-                </div>
-              )}
-
-              {paymentStep === 'success' && (
-                <div className="py-8 text-center space-y-4 animate-in zoom-in-95">
-                  <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-md">
-                    <CheckCircle2 className="w-8 h-8 stroke-[2.5]" />
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="text-base font-black text-slate-900">Payment Successful! 👑</h4>
-                    <p className="text-xs text-slate-500">Your account has been upgraded to <strong>{plans[selectedPlan].name} Prime</strong>.</p>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

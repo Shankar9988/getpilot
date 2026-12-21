@@ -143,18 +143,13 @@ export default function PostPropertyPage() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Instant local preview
-    const localUrl = URL.createObjectURL(file);
-    updateField('main_image', localUrl);
-
     setUploadingCover(true);
     try {
       const serverUrl = await mediaApi.uploadSingle(file);
       updateField('main_image', serverUrl);
       success('Main cover photo uploaded successfully!');
     } catch {
-      // Keep local preview if upload API is offline
-      success('Main cover photo preview loaded.');
+      error('Could not upload the cover photo. Please try again.');
     } finally {
       setUploadingCover(false);
     }
@@ -166,26 +161,22 @@ export default function PostPropertyPage() {
     if (files.length === 0) return;
 
     const remainingSlots = Math.max(0, 8 - formData.gallery_images.length);
-    const filesToUpload = files.slice(0, remainingSlots > 0 ? remainingSlots : files.length);
-
-    // Instant local previews
-    const localUrls = filesToUpload.map((f) => URL.createObjectURL(f));
-    updateField('gallery_images', [...formData.gallery_images, ...localUrls].slice(0, 10));
+    if (!remainingSlots) {
+      error('You can upload up to 8 gallery photos.');
+      return;
+    }
+    const filesToUpload = files.slice(0, remainingSlots);
 
     setUploadingGallery(true);
     try {
       const serverUrls = await mediaApi.uploadMultiple(filesToUpload);
-      // Replace temporary blobs with permanent server URLs
-      setFormData((prev) => {
-        const withoutBlobs = prev.gallery_images.filter((u) => !localUrls.includes(u));
-        return {
-          ...prev,
-          gallery_images: [...withoutBlobs, ...serverUrls].slice(0, 10),
-        };
-      });
+      setFormData((previous) => ({
+        ...previous,
+        gallery_images: [...previous.gallery_images, ...serverUrls].slice(0, 8),
+      }));
       success(`${filesToUpload.length} gallery photos uploaded successfully!`);
     } catch {
-      success(`${filesToUpload.length} gallery photos added to list.`);
+      error('Could not upload the gallery photos. Please try again.');
     } finally {
       setUploadingGallery(false);
     }
@@ -276,7 +267,12 @@ export default function PostPropertyPage() {
       return;
     }
 
-    if (!formData.main_image && formData.gallery_images.length === 0) {
+    if (uploadingCover || uploadingGallery) {
+      error('Wait for the photo uploads to finish.');
+      return;
+    }
+
+    if (!formData.main_image) {
       error('Please upload at least 1 main photo for the property listing.');
       return;
     }

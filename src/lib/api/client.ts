@@ -1,6 +1,9 @@
 import { ApiResponse } from '@/types/api';
 
 const getApiBaseUrl = () => {
+  if (typeof window === 'undefined' && process.env.API_PROXY_TARGET) {
+    return process.env.API_PROXY_TARGET.replace(/\/+$/, '');
+  }
   if (process.env.NEXT_PUBLIC_API_URL && !process.env.NEXT_PUBLIC_API_URL.includes('127.0.0.1')) {
     return process.env.NEXT_PUBLIC_API_URL;
   }

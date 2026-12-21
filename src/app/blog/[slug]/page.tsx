@@ -10,16 +10,6 @@ interface BlogDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  try {
-    const res = await blogsApi.getAll();
-    const slugs = (res.data || []).map((b) => ({ slug: b.slug }));
-    return slugs.length > 0 ? slugs : [{ slug: 'latest-article' }];
-  } catch {
-    return [{ slug: 'latest-article' }];
-  }
-}
-
 export async function generateMetadata({ params }: BlogDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   try {
@@ -106,7 +96,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           <div className="flex items-center gap-1 text-slate-500">
             <Calendar className="w-3.5 h-3.5" />
             <span>
-              {new Date(blog.published_at || Date.now()).toLocaleDateString('en-IN', {
+              {new Date(blog.published_at || blog.created_at).toLocaleDateString('en-IN', {
                 day: 'numeric',
                 month: 'short',
                 year: 'numeric',

@@ -68,6 +68,8 @@ npm run build
 npm run start
 ```
 
+Deploy with a Next.js server so newly published listings and articles resolve at request time. For same-origin browser API requests, set `NEXT_PUBLIC_API_URL=/api/v1` and `API_PROXY_TARGET` to the Laravel API base URL.
+
 ---
 
 ## 🌐 Vercel Deployment
