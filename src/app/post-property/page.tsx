@@ -11,15 +11,11 @@ import { City, Locality, State } from '@/types/location';
 import { Amenity, PropertyType } from '@/types/property';
 import {
   Building2,
-  Home,
   CheckCircle2,
   ArrowRight,
   ArrowLeft,
   Upload,
-  Sparkles,
   MapPin,
-  IndianRupee,
-  Layers,
   Image as ImageIcon,
   Trash2,
   Check,
@@ -28,23 +24,9 @@ import {
   Plus,
   MoveLeft,
   MoveRight,
-  RefreshCw,
   Link as LinkIcon
 } from 'lucide-react';
 import PriceDisplay from '@/components/common/PriceDisplay';
-
-const SAMPLE_PRESETS = {
-  main: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-  gallery: [
-    'https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1000&q=80',
-    'https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1000&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80',
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80',
-    'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80',
-    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=80',
-  ]
-};
 
 export default function PostPropertyPage() {
   const router = useRouter();
@@ -68,25 +50,25 @@ export default function PostPropertyPage() {
 
   // Form State
   const [formData, setFormData] = useState({
-    listing_type: 'sale' as 'sale' | 'rent' | 'commercial',
+    listing_type: '' as '' | 'sale' | 'rent' | 'commercial',
     property_type_id: 0,
     title: '',
     description: '',
-    bedrooms: 3,
-    bathrooms: 3,
-    balconies: 2,
-    area: 1800,
-    area_unit: 'sq.ft',
-    floor_number: 3,
-    total_floors: 10,
-    furnishing_status: 'semi-furnished',
-    possession_status: 'ready-to-move',
-    property_age: 1,
-    parking_spots: '1 Covered Parking',
-    transaction_type: 'Resale',
-    additional_rooms: '1 Store Room',
-    facing: 'West',
-    lifts_count: 1,
+    bedrooms: null as number | null,
+    bathrooms: null as number | null,
+    balconies: null as number | null,
+    area: null as number | null,
+    area_unit: '',
+    floor_number: null as number | null,
+    total_floors: null as number | null,
+    furnishing_status: '',
+    possession_status: '',
+    property_age: null as number | null,
+    parking_spots: '',
+    transaction_type: '',
+    additional_rooms: '',
+    facing: '',
+    lifts_count: null as number | null,
     // Location (Strictly Text Only - No Maps)
     state_id: 0,
     city_id: 0,
@@ -94,20 +76,15 @@ export default function PostPropertyPage() {
     address: '',
     pincode: '',
     // Pricing
-    price: 8500000,
-    monthly_rent: 45000,
-    maintenance_charge: 3500,
-    is_negotiable: true,
+    price: null as number | null,
+    monthly_rent: null as number | null,
+    maintenance_charge: null as number | null,
+    is_negotiable: false,
     // Amenities
     amenities: [] as number[],
     // Separate Photo state: 1 Main Cover Photo + 6-8 Gallery Photos
-    main_image: SAMPLE_PRESETS.main,
-    gallery_images: [
-      SAMPLE_PRESETS.gallery[0],
-      SAMPLE_PRESETS.gallery[1],
-      SAMPLE_PRESETS.gallery[2],
-      SAMPLE_PRESETS.gallery[3],
-    ] as string[],
+    main_image: '',
+    gallery_images: [] as string[],
   });
 
   const [customImageUrl, setCustomImageUrl] = useState('');
@@ -117,41 +94,36 @@ export default function PostPropertyPage() {
     locationsApi.getStates().then((res) => {
       if (res.data) {
         setStates(res.data);
-        if (res.data[0]) setFormData((prev) => ({ ...prev, state_id: res.data[0].id }));
       }
     }).catch(() => {});
 
     locationsApi.getCities().then((res) => {
       if (res.data) {
         setCities(res.data);
-        if (res.data[0]) setFormData((prev) => ({ ...prev, city_id: res.data[0].id }));
       }
     }).catch(() => {});
 
     taxonomiesApi.getPropertyTypes().then((res) => {
       if (res.data) {
         setPropertyTypes(res.data);
-        if (res.data[0]) setFormData((prev) => ({ ...prev, property_type_id: res.data[0].id }));
       }
     }).catch(() => {});
 
     taxonomiesApi.getAmenities().then((res) => {
       if (res.data) {
         setAmenitiesList(res.data);
-        setFormData((prev) => ({ ...prev, amenities: res.data.slice(0, 5).map((a) => a.id) }));
       }
     }).catch(() => {});
   }, []);
 
   useEffect(() => {
-    if (formData.city_id) {
-      locationsApi.getLocalities(formData.city_id).then((res) => {
-        if (res.data && res.data.length > 0) {
-          setLocalities(res.data);
-          setFormData((prev) => ({ ...prev, locality_id: res.data[0].id }));
-        }
-      }).catch(() => {});
-    }
+    if (!formData.city_id) return;
+
+    let active = true;
+    locationsApi.getLocalities(formData.city_id).then((res) => {
+      if (active) setLocalities(res.data || []);
+    }).catch(() => {});
+    return () => { active = false; };
   }, [formData.city_id]);
 
   const updateField = (key: string, value: any) => {
@@ -266,15 +238,6 @@ export default function PostPropertyPage() {
     updateField('gallery_images', updated);
   };
 
-  const handleLoadSamplePresets = () => {
-    setFormData((prev) => ({
-      ...prev,
-      main_image: SAMPLE_PRESETS.main,
-      gallery_images: [...SAMPLE_PRESETS.gallery],
-    }));
-    success('Loaded 1 Main Cover + 7 High-Res Gallery Photos!');
-  };
-
   const isRental = formData.listing_type === 'rent';
   const isCommercial = formData.listing_type === 'commercial';
   const listingLabel = isRental ? 'Rent / Lease' : isCommercial ? 'Commercial' : 'Sell Property';
@@ -282,11 +245,23 @@ export default function PostPropertyPage() {
   const eligibleTypes = propertyTypes.filter((type) => Boolean(type.is_commercial) === isCommercial);
 
   function validateStep(step: number) {
+    if (step === 1 && !formData.listing_type) {
+      error('Select a listing type.');
+      return false;
+    }
+    if (step === 3 && (!formData.title.trim() || !formData.description.trim() || !formData.area || formData.area < 0 || !formData.area_unit)) {
+      error('Enter the property title, description, area and unit.');
+      return false;
+    }
+    if (step === 4 && (!formData.state_id || !formData.city_id || !formData.locality_id || !formData.address.trim() || !/^\d{6}$/.test(formData.pincode))) {
+      error('Select the location and enter the property address and six-digit pincode.');
+      return false;
+    }
     if (step === 2 && !eligibleTypes.some((type) => type.id === formData.property_type_id)) {
       error('Select a property type for this listing.');
       return false;
     }
-    if (step === 5 && (isRental ? formData.monthly_rent : formData.price) <= 0) {
+    if (step === 5 && ((isRental ? formData.monthly_rent : formData.price) ?? 0) <= 0) {
       error(isRental ? 'Enter a monthly rent greater than zero.' : 'Enter an asking price greater than zero.');
       return false;
     }
@@ -294,7 +269,7 @@ export default function PostPropertyPage() {
   }
 
   const handleSubmit = async () => {
-    if (!validateStep(2) || !validateStep(5)) return;
+    if (![1, 2, 3, 4, 5].every(validateStep)) return;
     if (!user) {
       error('Please log in to submit your property listing.');
       router.push('/login?redirect=/post-property');
@@ -322,8 +297,8 @@ export default function PostPropertyPage() {
       const payload = {
         listing_type: formData.listing_type,
         property_type_id: formData.property_type_id,
-        title: formData.title || 'Luxury Modern Residence in Prime City Hub',
-        description: formData.description || 'Stunning architectural design with premium fixtures and verified credentials.',
+        title: formData.title.trim(),
+        description: formData.description.trim(),
         price: formData.listing_type !== 'rent' ? formData.price : null,
         monthly_rent: formData.listing_type === 'rent' ? formData.monthly_rent : null,
         maintenance_charge: formData.maintenance_charge,
@@ -335,19 +310,19 @@ export default function PostPropertyPage() {
         balconies: isCommercial ? 0 : formData.balconies,
         floor_number: formData.floor_number,
         total_floors: formData.total_floors,
-        furnishing_status: formData.furnishing_status,
-        possession_status: formData.possession_status,
+        furnishing_status: formData.furnishing_status || undefined,
+        possession_status: formData.possession_status || undefined,
         property_age: formData.property_age,
-        parking_spots: formData.parking_spots,
-        transaction_type: isRental ? 'Rent / Lease' : formData.transaction_type,
-        additional_rooms: isCommercial ? undefined : formData.additional_rooms,
-        facing: formData.facing,
+        parking_spots: formData.parking_spots || undefined,
+        transaction_type: isRental ? 'Rent / Lease' : formData.transaction_type || undefined,
+        additional_rooms: isCommercial ? undefined : formData.additional_rooms || undefined,
+        facing: formData.facing || undefined,
         lifts_count: formData.lifts_count,
-        address: formData.address || 'Plot 45, Sector 12, Main Boulevard',
-        locality_id: formData.locality_id || localities[0]?.id,
-        city_id: formData.city_id || cities[0]?.id,
-        state_id: formData.state_id || states[0]?.id,
-        pincode: formData.pincode || '302001',
+        address: formData.address.trim(),
+        locality_id: formData.locality_id,
+        city_id: formData.city_id,
+        state_id: formData.state_id,
+        pincode: formData.pincode.trim(),
         amenities: formData.amenities,
         media: mediaPayload,
       };
@@ -515,8 +490,8 @@ export default function PostPropertyPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">{isCommercial ? 'Commercial Carpet Area' : 'Carpet Area'} *</label>
                   <input
                     type="number"
-                    value={formData.area}
-                    onChange={(e) => updateField('area', Number(e.target.value))}
+                    value={formData.area ?? ''}
+                    onChange={(e) => updateField('area', e.target.value === '' ? null : Number(e.target.value))}
                     className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none"
                   />
                 </div>
@@ -528,6 +503,7 @@ export default function PostPropertyPage() {
                     onChange={(e) => updateField('area_unit', e.target.value)}
                     className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                   >
+                    <option value="" disabled>Select an option</option>
                     <option value="sq.ft">sq.ft</option>
                     <option value="sq.yd">sq.yd</option>
                     <option value="sq.m">sq.m</option>
@@ -539,10 +515,11 @@ export default function PostPropertyPage() {
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">Bedrooms (BHK)</label>
                       <select
-                        value={formData.bedrooms}
-                        onChange={(e) => updateField('bedrooms', Number(e.target.value))}
+                        value={formData.bedrooms ?? ''}
+                        onChange={(e) => updateField('bedrooms', e.target.value === '' ? null : Number(e.target.value))}
                         className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                       >
+                        <option value="" disabled>Select</option>
                         {[1, 2, 3, 4, 5, 6].map((n) => (
                           <option key={n} value={n}>{n} BHK</option>
                         ))}
@@ -552,10 +529,11 @@ export default function PostPropertyPage() {
                     <div>
                       <label className="block text-xs font-bold text-slate-700 mb-1.5">Bathrooms</label>
                       <select
-                        value={formData.bathrooms}
-                        onChange={(e) => updateField('bathrooms', Number(e.target.value))}
+                        value={formData.bathrooms ?? ''}
+                        onChange={(e) => updateField('bathrooms', e.target.value === '' ? null : Number(e.target.value))}
                         className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                       >
+                        <option value="" disabled>Select</option>
                         {[1, 2, 3, 4, 5, 6].map((n) => (
                           <option key={n} value={n}>{n} Baths</option>
                         ))}
@@ -578,6 +556,7 @@ export default function PostPropertyPage() {
                   <select id="sale-transaction" value={formData.transaction_type}
                     onChange={(event) => updateField('transaction_type', event.target.value)}
                     className="w-full rounded-xl border border-slate-200 p-2.5 text-sm">
+                    <option value="" disabled>Select an option</option>
                     <option value="Resale">Resale</option>
                     <option value="New Booking">New Booking</option>
                   </select>
@@ -589,8 +568,8 @@ export default function PostPropertyPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">Floor Level</label>
                   <input
                     type="number"
-                    value={formData.floor_number}
-                    onChange={(e) => updateField('floor_number', Number(e.target.value))}
+                    value={formData.floor_number ?? ''}
+                    onChange={(e) => updateField('floor_number', e.target.value === '' ? null : Number(e.target.value))}
                     className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none"
                   />
                 </div>
@@ -599,8 +578,8 @@ export default function PostPropertyPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">Total Floors</label>
                   <input
                     type="number"
-                    value={formData.total_floors}
-                    onChange={(e) => updateField('total_floors', Number(e.target.value))}
+                    value={formData.total_floors ?? ''}
+                    onChange={(e) => updateField('total_floors', e.target.value === '' ? null : Number(e.target.value))}
                     className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none"
                   />
                 </div>
@@ -612,6 +591,7 @@ export default function PostPropertyPage() {
                     onChange={(e) => updateField('furnishing_status', e.target.value)}
                     className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                   >
+                    <option value="" disabled>Select an option</option>
                     <option value="unfurnished">Unfurnished</option>
                     <option value="semi-furnished">Semi-Furnished</option>
                     <option value="fully-furnished">Fully-Furnished</option>
@@ -640,9 +620,13 @@ export default function PostPropertyPage() {
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">State *</label>
                 <select
                   value={formData.state_id}
-                  onChange={(e) => updateField('state_id', Number(e.target.value))}
+                  onChange={(e) => {
+                    setLocalities([]);
+                    setFormData((previous) => ({ ...previous, state_id: Number(e.target.value), city_id: 0, locality_id: 0 }));
+                  }}
                   className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                 >
+                  <option value={0} disabled>Select state</option>
                   {states.map((s) => (
                     <option key={s.id} value={s.id}>{s.name}</option>
                   ))}
@@ -653,10 +637,14 @@ export default function PostPropertyPage() {
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">City *</label>
                 <select
                   value={formData.city_id}
-                  onChange={(e) => updateField('city_id', Number(e.target.value))}
+                  onChange={(e) => {
+                    setLocalities([]);
+                    setFormData((previous) => ({ ...previous, city_id: Number(e.target.value), locality_id: 0 }));
+                  }}
                   className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                 >
-                  {cities.map((c) => (
+                  <option value={0} disabled>Select city</option>
+                  {cities.filter((city) => formData.state_id && (!city.state || city.state.id === formData.state_id)).map((c) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
                 </select>
@@ -669,6 +657,7 @@ export default function PostPropertyPage() {
                   onChange={(e) => updateField('locality_id', Number(e.target.value))}
                   className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                 >
+                  <option value={0} disabled>Select locality</option>
                   {localities.map((l) => (
                     <option key={l.id} value={l.id}>{l.name}</option>
                   ))}
@@ -714,8 +703,8 @@ export default function PostPropertyPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">{priceLabel} *</label>
                   <input
                     type="number"
-                    value={formData.price}
-                    onChange={(e) => updateField('price', Number(e.target.value))}
+                    value={formData.price ?? ''}
+                    onChange={(e) => updateField('price', e.target.value === '' ? null : Number(e.target.value))}
                     className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none"
                   />
                   <div className="text-[11px] text-[#9333ea] font-semibold mt-1 flex items-center gap-1">
@@ -727,8 +716,8 @@ export default function PostPropertyPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">{priceLabel} *</label>
                   <input
                     type="number"
-                    value={formData.monthly_rent}
-                    onChange={(e) => updateField('monthly_rent', Number(e.target.value))}
+                    value={formData.monthly_rent ?? ''}
+                    onChange={(e) => updateField('monthly_rent', e.target.value === '' ? null : Number(e.target.value))}
                     className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none"
                   />
                   <div className="text-[11px] text-[#9333ea] font-semibold mt-1 flex items-center gap-1">
@@ -741,8 +730,8 @@ export default function PostPropertyPage() {
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">Monthly Maintenance (₹)</label>
                 <input
                   type="number"
-                  value={formData.maintenance_charge}
-                  onChange={(e) => updateField('maintenance_charge', Number(e.target.value))}
+                  value={formData.maintenance_charge ?? ''}
+                  onChange={(e) => updateField('maintenance_charge', e.target.value === '' ? null : Number(e.target.value))}
                   className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none"
                 />
               </div>
@@ -804,15 +793,6 @@ export default function PostPropertyPage() {
                 </p>
               </div>
 
-              {/* Quick Preset loader for testing */}
-              <button
-                type="button"
-                onClick={handleLoadSamplePresets}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold transition-colors shrink-0"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#9333ea]" />
-                <span>Load Sample Photos</span>
-              </button>
             </div>
 
             {/* SECTION A: MAIN COVER PHOTO (1 PRIMARY PHOTO) */}
@@ -1059,14 +1039,14 @@ export default function PostPropertyPage() {
             <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#9333ea]">For {formData.listing_type}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#9333ea]">{listingLabel}</span>
                   <h3 className="text-lg font-bold text-slate-900">{formData.title || 'Untitled Property'}</h3>
                   <p className="text-xs text-slate-500">{formData.address}, {formData.pincode}</p>
                 </div>
                 <PriceDisplay
                   price={formData.price}
                   monthlyRent={formData.monthly_rent}
-                  listingType={formData.listing_type}
+                  listingType={formData.listing_type || undefined}
                   size="lg"
                 />
               </div>
