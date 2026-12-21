@@ -275,7 +275,26 @@ export default function PostPropertyPage() {
     success('Loaded 1 Main Cover + 7 High-Res Gallery Photos!');
   };
 
+  const isRental = formData.listing_type === 'rent';
+  const isCommercial = formData.listing_type === 'commercial';
+  const listingLabel = isRental ? 'Rent / Lease' : isCommercial ? 'Commercial' : 'Sell Property';
+  const priceLabel = isRental ? 'Monthly Rent (₹)' : isCommercial ? 'Commercial Asking Price (₹)' : 'Selling Price (₹)';
+  const eligibleTypes = propertyTypes.filter((type) => Boolean(type.is_commercial) === isCommercial);
+
+  function validateStep(step: number) {
+    if (step === 2 && !eligibleTypes.some((type) => type.id === formData.property_type_id)) {
+      error('Select a property type for this listing.');
+      return false;
+    }
+    if (step === 5 && (isRental ? formData.monthly_rent : formData.price) <= 0) {
+      error(isRental ? 'Enter a monthly rent greater than zero.' : 'Enter an asking price greater than zero.');
+      return false;
+    }
+    return true;
+  }
+
   const handleSubmit = async () => {
+    if (!validateStep(2) || !validateStep(5)) return;
     if (!user) {
       error('Please log in to submit your property listing.');
       router.push('/login?redirect=/post-property');
@@ -313,15 +332,15 @@ export default function PostPropertyPage() {
         area_unit: formData.area_unit,
         bedrooms: formData.listing_type !== 'commercial' ? formData.bedrooms : null,
         bathrooms: formData.bathrooms,
-        balconies: formData.balconies,
+        balconies: isCommercial ? 0 : formData.balconies,
         floor_number: formData.floor_number,
         total_floors: formData.total_floors,
         furnishing_status: formData.furnishing_status,
         possession_status: formData.possession_status,
         property_age: formData.property_age,
         parking_spots: formData.parking_spots,
-        transaction_type: formData.transaction_type,
-        additional_rooms: formData.additional_rooms,
+        transaction_type: isRental ? 'Rent / Lease' : formData.transaction_type,
+        additional_rooms: isCommercial ? undefined : formData.additional_rooms,
         facing: formData.facing,
         lifts_count: formData.lifts_count,
         address: formData.address || 'Plot 45, Sector 12, Main Boulevard',
@@ -397,15 +416,19 @@ export default function PostPropertyPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {[
+              {([
                 { id: 'sale', title: 'Sell Property', desc: 'Residences, villas, builder floors & land for outright sale' },
                 { id: 'rent', title: 'Rent / Lease', desc: 'Apartments, houses & flats for monthly rental' },
                 { id: 'commercial', title: 'Commercial', desc: 'Offices, shops, showrooms & warehouses' },
-              ].map((item) => (
+              ] as const).map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => updateField('listing_type', item.id)}
+                  onClick={() => setFormData((previous) => previous.listing_type === item.id ? previous : {
+                    ...previous,
+                    listing_type: item.id,
+                    property_type_id: 0,
+                  })}
                   className={`p-6 rounded-2xl border-2 text-left transition-all space-y-2 ${
                     formData.listing_type === item.id
                       ? 'border-[#9333ea] bg-purple-50/60 shadow-md'
@@ -429,13 +452,12 @@ export default function PostPropertyPage() {
         {currentStep === 2 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-extrabold text-slate-900">2. Select Property Category & Type</h2>
+              <h2 className="text-xl font-extrabold text-slate-900">2. Property Type for {listingLabel}</h2>
               <p className="text-xs text-slate-500">Choose the specific type that accurately defines your property.</p>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {propertyTypes
-                .filter((t) => (formData.listing_type === 'commercial' ? t.is_commercial : !t.is_commercial))
+              {eligibleTypes
                 .map((type) => (
                   <button
                     key={type.id}
@@ -459,7 +481,7 @@ export default function PostPropertyPage() {
         {currentStep === 3 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-extrabold text-slate-900">3. Property Specifications & Description</h2>
+              <h2 className="text-xl font-extrabold text-slate-900">3. {listingLabel} Details</h2>
               <p className="text-xs text-slate-500">Provide accurate details regarding title, size, and layout.</p>
             </div>
 
@@ -468,7 +490,9 @@ export default function PostPropertyPage() {
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">Property Headline / Title *</label>
                 <input
                   type="text"
-                  placeholder="e.g. Spacious 3 BHK Sea View Luxury Apartment in Bandra West"
+                  placeholder={isCommercial ? 'e.g. Office space with parking in Jaipur'
+                    : isRental ? 'e.g. Furnished 2 BHK for rent in Jaipur'
+                      : 'e.g. 3 BHK apartment for sale in Jaipur'}
                   value={formData.title}
                   onChange={(e) => updateField('title', e.target.value)}
                   className="w-full p-3 rounded-xl border border-slate-200 focus:border-[#9333ea] text-sm text-slate-900 outline-none"
@@ -488,7 +512,7 @@ export default function PostPropertyPage() {
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Carpet Area *</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">{isCommercial ? 'Commercial Carpet Area' : 'Carpet Area'} *</label>
                   <input
                     type="number"
                     value={formData.area}
@@ -540,6 +564,25 @@ export default function PostPropertyPage() {
                   </>
                 )}
               </div>
+
+              {isCommercial ? (
+                <div>
+                  <label htmlFor="commercial-parking" className="block text-xs font-bold mb-1.5">Parking availability</label>
+                  <input id="commercial-parking" value={formData.parking_spots}
+                    onChange={(event) => updateField('parking_spots', event.target.value)}
+                    className="w-full rounded-xl border border-slate-200 p-2.5 text-sm" />
+                </div>
+              ) : !isRental && (
+                <div>
+                  <label htmlFor="sale-transaction" className="block text-xs font-bold mb-1.5">Sale transaction type</label>
+                  <select id="sale-transaction" value={formData.transaction_type}
+                    onChange={(event) => updateField('transaction_type', event.target.value)}
+                    className="w-full rounded-xl border border-slate-200 p-2.5 text-sm">
+                    <option value="Resale">Resale</option>
+                    <option value="New Booking">New Booking</option>
+                  </select>
+                </div>
+              )}
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
                 <div>
@@ -661,14 +704,14 @@ export default function PostPropertyPage() {
         {currentStep === 5 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-extrabold text-slate-900">5. Pricing & Financials</h2>
-              <p className="text-xs text-slate-500">Set the expected price, rent, and maintenance charges.</p>
+              <h2 className="text-xl font-extrabold text-slate-900">5. {isRental ? 'Rent & Monthly Charges' : isCommercial ? 'Commercial Pricing' : 'Sale Pricing'}</h2>
+              <p className="text-xs text-slate-500">{isRental ? 'Enter the monthly rent and maintenance charges.' : 'Enter the asking price and any monthly maintenance charges.'}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {formData.listing_type !== 'rent' ? (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Quoted Selling Price (₹) *</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">{priceLabel} *</label>
                   <input
                     type="number"
                     value={formData.price}
@@ -681,7 +724,7 @@ export default function PostPropertyPage() {
                 </div>
               ) : (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Monthly Rent (₹) *</label>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">{priceLabel} *</label>
                   <input
                     type="number"
                     value={formData.monthly_rent}
@@ -1094,7 +1137,9 @@ export default function PostPropertyPage() {
           {currentStep < 8 ? (
             <button
               type="button"
-              onClick={() => setCurrentStep((prev) => Math.min(8, prev + 1))}
+              onClick={() => {
+                if (validateStep(currentStep)) setCurrentStep(currentStep + 1);
+              }}
               className="flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-slate-900 hover:opacity-95 text-white text-xs font-bold shadow-md transition-colors"
             >
               <span>Continue</span>
