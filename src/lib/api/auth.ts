@@ -37,9 +37,10 @@ export const authApi = {
     });
   },
 
-  async logout(): Promise<ApiResponse<null>> {
+  async logout(token?: string): Promise<ApiResponse<null>> {
     return apiClient<null>('/auth/logout', {
       method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
   },
 

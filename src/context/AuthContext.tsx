@@ -9,7 +9,7 @@ interface AuthContextType {
   user: User | null;
   token: string | null;
   isLoading: boolean;
-  login: (credentials: { email: string; password: string }) => Promise<boolean>;
+  login: (credentials: { email: string; password: string }, mode?: 'admin' | 'public') => Promise<boolean>;
   register: (data: any) => Promise<boolean>;
   logout: () => Promise<void>;
   updateProfile: (data: Partial<User>) => Promise<boolean>;
@@ -48,10 +48,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const login = async (credentials: { email: string; password: string }): Promise<boolean> => {
+  const login = async (credentials: { email: string; password: string }, mode: 'admin' | 'public' = 'public'): Promise<boolean> => {
     try {
       const res = await authApi.login(credentials);
       if (res.data?.token && res.data?.user) {
+        const isAdmin = res.data.user.role === 'admin';
+        if (isAdmin !== (mode === 'admin')) {
+          await authApi.logout(res.data.token).catch(() => {});
+          error(isAdmin ? 'Use the admin sign-in page for this account.' : 'An administrator account is required.');
+          return false;
+        }
         localStorage.setItem('estatify_token', res.data.token);
         setToken(res.data.token);
         setUser(res.data.user);
