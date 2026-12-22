@@ -3,40 +3,21 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { blogsApi } from '@/lib/api/blogs';
-import { adminApi } from '@/lib/api/admin';
-import { Blog, BlogCategory } from '@/types/api';
+import { Blog } from '@/types/api';
 import { useToast } from '@/context/ToastContext';
 import { Plus, ExternalLink } from 'lucide-react';
 
-const emptyArticle = {
-  title: '',
-  category_id: 0,
-  excerpt: '',
-  content: '',
-  featured_image: '',
-};
-
 export default function AdminBlogPage() {
   const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [categories, setCategories] = useState<BlogCategory[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const { success, error } = useToast();
+  const { error } = useToast();
 
-  const [formData, setFormData] = useState(emptyArticle);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const [blogRes, catRes] = await Promise.all([
-        blogsApi.getAll({ page: 1 }),
-        blogsApi.getCategories(),
-      ]);
-      if (blogRes.data) setBlogs(blogRes.data);
-      if (catRes.data) {
-        setCategories(catRes.data);
-      }
+      const { data } = await blogsApi.getAll({ page: 1 });
+      setBlogs(data || []);
     } catch {
       error('Could not load blog posts or categories.');
     } finally {
@@ -47,36 +28,6 @@ export default function AdminBlogPage() {
   useEffect(() => {
     void fetchData();
   }, [fetchData]);
-
-  const handleCreateBlog = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (submitting) return;
-    const { category_id, title, excerpt, content, featured_image } = formData;
-    if (!category_id || !title.trim() || !excerpt.trim() || !content.trim()) {
-      error('Enter a title, category, excerpt and article content.');
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      await adminApi.createBlog({
-        category_id,
-        title: title.trim(),
-        excerpt: excerpt.trim(),
-        content: content.trim(),
-        featured_image: featured_image.trim() || undefined,
-        is_published: true,
-      });
-      setShowCreateModal(false);
-      setFormData(emptyArticle);
-      success('Blog article published.');
-      await fetchData();
-    } catch (reason) {
-      error(reason instanceof Error ? reason.message : 'Could not publish the article.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -90,13 +41,13 @@ export default function AdminBlogPage() {
           </p>
         </div>
 
-        <button
-          onClick={() => setShowCreateModal(true)}
+        <Link
+          href="/admin/blog/new/"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white text-xs font-bold shadow-md transition-all"
         >
           <Plus className="w-4 h-4" />
           <span>New Article</span>
-        </button>
+        </Link>
       </div>
 
       {/* Blogs List */}
@@ -140,106 +91,6 @@ export default function AdminBlogPage() {
         </div>
       )}
 
-      {/* Create Modal */}
-      {showCreateModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <h3 className="text-lg font-bold text-slate-900">Publish New Real Estate Article</h3>
-              <button
-                disabled={submitting}
-                onClick={() => setShowCreateModal(false)}
-                className="text-slate-400 hover:text-slate-900"
-              >
-                ✕
-              </button>
-            </div>
-
-            <form onSubmit={handleCreateBlog} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Title *</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Navigating Real Estate Appreciation in 2026"
-                  value={formData.title}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none focus:border-[#9333ea]"
-                />
-              </div>
-
-              <div className="grid gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Category</label>
-                  <select
-                    value={formData.category_id}
-                    onChange={(e) => setFormData({ ...formData, category_id: Number(e.target.value) })}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none bg-white"
-                  >
-                    <option value={0} disabled>Select a category</option>
-                    {categories.map((c) => (
-                      <option key={c.id} value={c.id}>{c.name}</option>
-                    ))}
-                  </select>
-                </div>
-
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Excerpt *</label>
-                <textarea
-                  rows={2}
-                  required
-                  placeholder="Brief summary for cards and search snippets..."
-                  value={formData.excerpt}
-                  onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Article content *</label>
-                <textarea
-                  rows={6}
-                  required
-                  placeholder="Write complete article content..."
-                  value={formData.content}
-                  onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                  className="w-full p-3 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Featured Image URL</label>
-                <input
-                  type="url"
-                  value={formData.featured_image}
-                  onChange={(e) => setFormData({ ...formData, featured_image: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none"
-                />
-              </div>
-
-              <div className="pt-4 flex justify-end gap-3">
-                <button
-                  type="button"
-                  disabled={submitting}
-                onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white text-xs font-bold transition-all disabled:opacity-50"
-                >
-                  {submitting ? 'Publishing...' : 'Publish Article'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
