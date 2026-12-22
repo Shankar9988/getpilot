@@ -1,142 +1,145 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Blog, BlogCategory } from '@/types/api';
-import { Sparkles, ArrowRight, Clock, User, FileText, Search, BookOpen, Calendar, Tag } from 'lucide-react';
+import { ArrowUpRight, Search } from 'lucide-react';
+import type { Blog, BlogCategory } from '@/types/api';
 
 interface BlogListClientProps {
   initialBlogs: Blog[];
   categories: BlogCategory[];
 }
 
+const fallbackImage = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80';
+
+function articleDate(article: Blog) {
+  const date = new Date(article.published_at || article.created_at);
+  return Number.isFinite(date.getTime())
+    ? date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
+    : '';
+}
+
+function FeatureCard({ article, primary = false }: { article: Blog; primary?: boolean }) {
+  return (
+    <Link
+      href={`/blog/${encodeURIComponent(article.slug)}/`}
+      className={`group relative isolate flex items-end overflow-hidden rounded-2xl bg-slate-900 text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-700 ${primary ? 'min-h-[21rem] p-6 sm:p-8 lg:min-h-full' : 'min-h-52 p-5'}`}
+    >
+      <img
+        src={article.featured_image || fallbackImage}
+        alt=""
+        loading={primary ? 'eager' : 'lazy'}
+        className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-500 motion-reduce:transition-none group-hover:scale-105"
+      />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-slate-950 via-slate-950/55 to-slate-950/10" />
+      <div className="space-y-2">
+        {article.category && <span className="inline-block rounded-full bg-purple-800 px-3 py-1 text-xs font-semibold">{article.category.name}</span>}
+        <h2 className={primary ? 'max-w-xl text-2xl font-extrabold leading-tight sm:text-4xl' : 'text-base font-bold leading-snug'}>
+          {article.title}
+        </h2>
+        {primary && <p className="text-xs font-medium text-white/90">{[article.author_name, articleDate(article)].filter(Boolean).join(' · ')}</p>}
+      </div>
+    </Link>
+  );
+}
+
 export default function BlogListClient({ initialBlogs, categories }: BlogListClientProps) {
-  const [blogsList, setBlogsList] = useState<Blog[]>(initialBlogs);
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [legacyBlogs, setLegacyBlogs] = useState<Blog[]>([]);
+  const [category, setCategory] = useState('');
+  const [search, setSearch] = useState('');
 
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const localBlogs: Blog[] = JSON.parse(localStorage.getItem('getplot_admin_blogs') || '[]');
-        if (localBlogs.length > 0) {
-          // Merge local admin blogs with initialBlogs avoiding duplicates
-          const combined = [...localBlogs];
-          initialBlogs.forEach((ib) => {
-            if (!combined.some((cb) => cb.id === ib.id || cb.slug === ib.slug)) {
-              combined.push(ib);
-            }
-          });
-          setBlogsList(combined);
-        }
-      } catch {
-        // Fallback
-      }
+  useEffect(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem('getplot_admin_blogs') || '[]');
+      if (Array.isArray(saved)) setLegacyBlogs(saved.filter((article) => article?.slug && typeof article.title === 'string'));
+    } catch {
+      // Older browsers may block access to local storage.
     }
-  }, [initialBlogs]);
+  }, []);
 
-  const filteredBlogs = blogsList.filter((b) => {
-    const matchesCategory =
-      selectedCategory === 'all' ||
-      (b.category && b.category.slug === selectedCategory) ||
-      (b.category && b.category.name.toLowerCase() === selectedCategory.toLowerCase());
-
-    const matchesSearch =
-      !searchQuery ||
-      b.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (b.excerpt && b.excerpt.toLowerCase().includes(searchQuery.toLowerCase()));
-
-    return matchesCategory && matchesSearch;
+  const publishedSlugs = new Set(initialBlogs.map(({ slug }) => slug));
+  const articles = [...initialBlogs, ...legacyBlogs.filter(({ slug }) => !publishedSlugs.has(slug))];
+  const query = search.trim().toLowerCase();
+  const visibleArticles = articles.filter((article) => {
+    const matchesCategory = !category || article.category?.slug === category;
+    return matchesCategory && `${article.title} ${article.excerpt || ''}`.toLowerCase().includes(query);
   });
+  const [lead, ...highlights] = articles.slice(0, 5);
 
   return (
-    <div className="space-y-8">
-      {/* Categories Bar & Search */}
-      <div className="flex items-center justify-center gap-2 flex-wrap pb-2">
-        <button
-          onClick={() => setSelectedCategory('all')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-            selectedCategory === 'all'
-              ? 'bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] text-white shadow-md'
-              : 'bg-white border border-slate-200 text-slate-700 hover:border-purple-300 hover:bg-purple-50/50'
-          }`}
-        >
-          All Articles ({initialBlogs.length})
-        </button>
+    <div className="space-y-10 pb-10">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-5">
+        <h1 className="text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Shreeji Plot Blog</h1>
+        <a href="#browse-articles" className="inline-flex items-center gap-2 text-sm font-semibold text-purple-800 hover:underline">
+          Browse articles <ArrowUpRight className="size-4" aria-hidden="true" />
+        </a>
+      </header>
 
-        {categories.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => setSelectedCategory(c.slug || c.name.toLowerCase())}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              selectedCategory === (c.slug || c.name.toLowerCase())
-                ? 'bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] text-white shadow-md'
-                : 'bg-white border border-slate-200 text-slate-700 hover:border-purple-300 hover:bg-purple-50/50'
-            }`}
-          >
-            {c.name}
-          </button>
-        ))}
-      </div>
+      {lead && (
+        <section aria-label="Featured articles" className={highlights.length ? 'grid gap-4 lg:grid-cols-[1.2fr_1fr]' : ''}>
+          <FeatureCard article={lead} primary />
+          {highlights.length > 0 && (
+            <div className={`grid gap-4 ${highlights.length === 4 ? 'sm:grid-cols-2' : ''}`}>
+              {highlights.map((article) => <FeatureCard key={article.slug} article={article} />)}
+            </div>
+          )}
+        </section>
+      )}
 
-      {/* Blogs Grid */}
-      {filteredBlogs.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredBlogs.map((b) => (
-            <Link
-              key={b.id}
-              href={`/blog/${b.slug}`}
-              className="group bg-white rounded-3xl border border-slate-200/90 hover:border-purple-300 shadow-xs hover:shadow-2xl transition-all duration-300 flex flex-col overflow-hidden"
-            >
-              <div className="aspect-16/10 bg-slate-100 overflow-hidden relative">
-                <img
-                  src={b.featured_image || 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80'}
-                  alt={b.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                {b.category && (
-                  <span className="absolute bottom-3 left-3 px-3 py-1 rounded-xl bg-purple-950/90 backdrop-blur-md text-amber-300 text-[10px] font-black uppercase border border-purple-500/30 shadow-md">
-                    {b.category.name}
-                  </span>
+      <section id="browse-articles" className="scroll-mt-32 space-y-5" aria-labelledby="article-heading">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 id="article-heading" className="text-2xl font-extrabold text-slate-950">{query || category ? 'Matching articles' : 'Latest articles'}</h2>
+          <label className="flex w-full max-w-sm items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 focus-within:border-purple-600">
+            <Search className="size-4 shrink-0 text-slate-500" aria-hidden="true" />
+            <span className="sr-only">Search articles</span>
+            <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search articles" className="w-full bg-transparent text-sm text-slate-900 outline-none" />
+          </label>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_16rem]">
+          <aside aria-label="Article categories" className="self-start rounded-2xl border border-slate-200 bg-white p-4 lg:order-2">
+            <h3 className="mb-3 text-sm font-bold text-slate-950">Categories</h3>
+            <div className="flex flex-wrap gap-2 lg:flex-col">
+              {[{ slug: '', name: 'All articles' }, ...categories].map(({ slug, name }) => (
+                <button
+                  key={slug}
+                  type="button"
+                  aria-pressed={category === slug}
+                  onClick={() => setCategory(slug)}
+                  className="rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100 aria-pressed:bg-purple-50 aria-pressed:font-bold aria-pressed:text-purple-900"
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </aside>
+          <div className="grid content-start gap-3 sm:grid-cols-2 lg:order-1">
+            {visibleArticles.map((article) => (
+              <Link
+                key={article.slug}
+                href={`/blog/${encodeURIComponent(article.slug)}/`}
+                className="group flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-3 hover:border-purple-300 focus-visible:outline-2 focus-visible:outline-purple-700"
+              >
+                <img src={article.featured_image || fallbackImage} alt="" loading="lazy" className="h-20 w-24 shrink-0 rounded-lg object-cover" />
+                <div className="min-w-0 space-y-1">
+                  <h3 className="line-clamp-3 text-sm font-bold leading-snug text-slate-950 group-hover:text-purple-800">{article.title}</h3>
+                  <p className="text-xs text-slate-600">{articleDate(article)}</p>
+                </div>
+              </Link>
+            ))}
+            {!visibleArticles.length && (
+              <div className="rounded-xl border border-slate-200 bg-white p-6 sm:col-span-2">
+                <p className="text-sm text-slate-700">{query || category ? 'No articles match your filters.' : 'No articles available.'}</p>
+                {(query || category) && (
+                  <button type="button" onClick={() => { setSearch(''); setCategory(''); }} className="mt-3 text-sm font-semibold text-purple-800 underline">
+                    Clear filters
+                  </button>
                 )}
               </div>
-
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-2">
-                  <h2 className="text-base font-extrabold text-slate-900 group-hover:text-[#9333ea] transition-colors line-clamp-2 leading-snug">
-                    {b.title}
-                  </h2>
-                  <p className="text-xs text-slate-500 line-clamp-3 leading-relaxed">
-                    {b.excerpt}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
-                  <span className="font-bold text-slate-800">{b.author_name || 'Shreeji Plot Desk'}</span>
-                  <div className="flex items-center gap-1.5 text-purple-700 font-semibold">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{b.read_time || '5 min read'}</span>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          ))}
+            )}
+          </div>
         </div>
-      ) : (
-        <div className="p-12 text-center bg-white rounded-3xl border border-slate-200 text-slate-500 space-y-3 max-w-lg mx-auto">
-          <FileText className="w-10 h-10 text-purple-400 mx-auto" />
-          <h3 className="text-base font-bold text-slate-900">No Articles Found</h3>
-          <p className="text-xs text-slate-500">
-            No blog posts matching your search query or category filter. Try clearing filters.
-          </p>
-          <button
-            onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
-            className="px-4 py-2 rounded-xl bg-purple-50 text-[#9333ea] font-bold text-xs border border-purple-200"
-          >
-            Clear Filters
-          </button>
-        </div>
-      )}
+      </section>
     </div>
   );
 }
