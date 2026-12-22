@@ -16,11 +16,20 @@ const loginSchema = z.object({
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
+const accountTypes = [
+  { id: 'user', label: 'Buyer User' },
+  { id: 'agent', label: 'RERA Agent' },
+  { id: 'admin', label: 'Admin' },
+] as const;
+
 export default function LoginForm({ redirect }: { redirect?: string }) {
   const router = useRouter();
   const { login } = useAuth();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [accountType, setAccountType] = useState<(typeof accountTypes)[number]['id']>(
+    redirect && /^\/admin(?:\/|[?#]|$)/i.test(redirect) ? 'admin' : 'user',
+  );
 
   const {
     register,
@@ -56,9 +65,34 @@ export default function LoginForm({ redirect }: { redirect?: string }) {
           Welcome to GetPlot
         </h1>
         <p className="text-xs text-slate-500 font-medium">
-          Sign in to manage your properties, saved listings, and inquiries.
+          {accountType === 'admin'
+            ? 'Enter your administrator account details.'
+            : accountType === 'agent'
+              ? 'Sign in to manage your listings and inquiries.'
+              : 'Sign in to manage your properties, saved listings, and inquiries.'}
         </p>
       </div>
+
+      <fieldset className="rounded-2xl border border-purple-100 bg-purple-50/60 px-3 pb-3">
+        <legend className="mx-auto px-2 text-xs font-bold text-purple-700">Sign in as</legend>
+        <div className="grid grid-cols-3 gap-2">
+          {accountTypes.map(({ id, label }) => (
+            <label key={id} className="cursor-pointer">
+              <input
+                type="radio"
+                name="account-type"
+                value={id}
+                checked={accountType === id}
+                onChange={() => setAccountType(id)}
+                className="peer sr-only"
+              />
+              <span className="block rounded-xl border border-slate-200 bg-white px-2 py-2 text-center text-xs font-bold text-slate-700 peer-checked:border-purple-700 peer-checked:bg-purple-700 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-purple-700 peer-focus-visible:ring-offset-2">
+                {label}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       {/* Form */}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
