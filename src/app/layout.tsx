@@ -39,6 +39,7 @@ export const metadata: Metadata = {
     description:
       'Buy, Sell, and Rent 100% verified residential flats, luxury villas, builder floors, plots, and commercial properties on Shreeji Plot',
     siteName: 'Shreeji Plot',
+    images: [{ url: '/shreeji-plot-logo.webp', width: 480, height: 320, alt: 'Shreeji Plot logo' }],
   },
   twitter: {
     card: 'summary',
@@ -61,6 +62,7 @@ export default function RootLayout({
     '@type': 'RealEstateAgent',
     name: 'Shreeji Plot',
     url: process.env.NEXT_PUBLIC_SITE_URL || 'https://shreejiplot.in',
+    logo: new URL('/shreeji-plot-logo.webp', metadata.metadataBase ?? 'https://shreejiplot.in').href,
     description: 'Premier verified real-estate marketplace for residential and commercial properties in India.',
     address: {
       '@type': 'PostalAddress',

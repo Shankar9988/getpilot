@@ -14,7 +14,6 @@ import {
   LogOut,
   Menu,
   X,
-  Building2,
   Home,
   CheckCircle2,
   Sparkles,
@@ -98,10 +97,13 @@ export default function Header() {
           <div className="flex items-center gap-3 sm:gap-6">
             {/* Shreeji Plot Logo */}
             <Link href="/" className="flex items-center gap-2 shrink-0 group">
-              <span className="flex items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 text-xs font-black text-slate-900 shadow-xs transition-transform group-hover:scale-105 sm:text-sm">
-                <Building2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                Shreeji Plot
-              </span>
+              <img
+                src="/shreeji-plot-logo.webp"
+                alt="Shreeji Plot"
+                width={480}
+                height={320}
+                className="h-12 w-auto rounded-lg object-contain shadow-sm sm:h-16"
+              />
             </Link>
 
             {/* City Selector Dropdown */}
