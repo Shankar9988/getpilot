@@ -16,7 +16,7 @@ const loginSchema = z.object({
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
-export default function LoginForm({ admin = false, redirect = '/dashboard' }: { admin?: boolean; redirect?: string }) {
+export default function LoginForm({ redirect }: { redirect?: string }) {
   const router = useRouter();
   const { login } = useAuth();
   const [loading, setLoading] = useState(false);
@@ -33,10 +33,15 @@ export default function LoginForm({ admin = false, redirect = '/dashboard' }: { 
 
   const onSubmit = async (data: LoginFormData) => {
     setLoading(true);
-    const ok = await login(data, admin ? 'admin' : 'public');
+    const user = await login(data);
     setLoading(false);
-    if (ok) {
-      router.replace(admin ? '/admin/' : redirect);
+    if (user) {
+      const adminDestination = redirect && /^\/admin(?:\/|[?#]|$)/i.test(redirect);
+      if (user.role === 'admin') {
+        router.replace(adminDestination ? redirect : '/admin/');
+      } else {
+        router.replace(adminDestination ? '/dashboard/' : redirect || '/dashboard/');
+      }
     }
   };
 
@@ -48,10 +53,10 @@ export default function LoginForm({ admin = false, redirect = '/dashboard' }: { 
           <Building2 className="w-6 h-6 text-white" />
         </div>
         <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-          {admin ? 'Admin Sign In' : 'Welcome to GetPlot'}
+          Welcome to GetPlot
         </h1>
         <p className="text-xs text-slate-500 font-medium">
-          {admin ? 'Sign in with your administrator account.' : 'Sign in to manage your properties, saved listings, and inquiries.'}
+          Sign in to manage your properties, saved listings, and inquiries.
         </p>
       </div>
 
@@ -120,12 +125,12 @@ export default function LoginForm({ admin = false, redirect = '/dashboard' }: { 
         </button>
       </form>
 
-      {!admin && <div className="text-center pt-2 text-xs text-slate-500 font-medium">
+      <div className="text-center pt-2 text-xs text-slate-500 font-medium">
         Don&apos;t have an account yet?{' '}
         <Link href="/register" className="font-bold text-[#9333ea] hover:underline">
           Create Account
         </Link>
-      </div>}
+      </div>
     </div>
   );
 }

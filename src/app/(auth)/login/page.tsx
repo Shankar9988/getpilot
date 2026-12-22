@@ -6,10 +6,10 @@ import LoginForm from '@/components/auth/LoginForm';
 
 function PublicLoginForm() {
   const destination = useSearchParams().get('redirect');
-  let redirect = '/dashboard';
+  let redirect: string | undefined;
   if (destination?.startsWith('/') && !destination.startsWith('//') && !destination.includes(String.fromCharCode(92))) {
     const url = new URL(destination, 'https://getplot.invalid');
-    if (url.origin === 'https://getplot.invalid' && !/^\/admin(?:\/|$)/i.test(url.pathname)) {
+    if (url.origin === 'https://getplot.invalid') {
       redirect = url.pathname + url.search + url.hash;
     }
   }

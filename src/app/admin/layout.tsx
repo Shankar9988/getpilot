@@ -1,13 +1,25 @@
 'use client';
 
-import React from 'react';
-import LoginForm from '@/components/auth/LoginForm';
+import React, { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isLoading) {
+      if (!user) {
+        router.push('/login?redirect=/admin');
+      } else if (user.role !== 'admin') {
+        router.push('/dashboard');
+      }
+    }
+  }, [user, isLoading, router]);
+
   if (isLoading) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center">
@@ -17,11 +29,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   if (!user || user.role !== 'admin') {
-    return (
-      <div className="min-h-[70vh] flex items-center justify-center px-4 py-12">
-        <LoginForm admin />
-      </div>
-    );
+    return null;
   }
 
   return (
