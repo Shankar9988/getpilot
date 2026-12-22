@@ -110,7 +110,7 @@ export default function PropertyReviewsSection({ propertyTitle }: { propertyTitl
         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
           <div className="flex items-center justify-between border-b border-slate-200/60 pb-2">
             <span className="text-xs font-extrabold text-slate-900">Project Infrastructure</span>
-            <span className="text-xs font-black text-[#9333ea]">4.3/5</span>
+            <span className="text-xs font-black text-[#204d9d]">4.3/5</span>
           </div>
           <div className="space-y-2 text-xs">
             <div className="flex items-center justify-between text-slate-600">
@@ -136,7 +136,7 @@ export default function PropertyReviewsSection({ propertyTitle }: { propertyTitl
         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
           <div className="flex items-center justify-between border-b border-slate-200/60 pb-2">
             <span className="text-xs font-extrabold text-slate-900">Project Amenities</span>
-            <span className="text-xs font-black text-[#9333ea]">4.5/5</span>
+            <span className="text-xs font-black text-[#204d9d]">4.5/5</span>
           </div>
           <div className="space-y-2 text-xs">
             <div className="flex items-center justify-between text-slate-600">
@@ -162,7 +162,7 @@ export default function PropertyReviewsSection({ propertyTitle }: { propertyTitl
         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-3">
           <div className="flex items-center justify-between border-b border-slate-200/60 pb-2">
             <span className="text-xs font-extrabold text-slate-900">Project Maintenance</span>
-            <span className="text-xs font-black text-[#9333ea]">4.6/5</span>
+            <span className="text-xs font-black text-[#204d9d]">4.6/5</span>
           </div>
           <div className="space-y-2 text-xs">
             <div className="flex items-center justify-between text-slate-600">
@@ -298,7 +298,7 @@ export default function PropertyReviewsSection({ propertyTitle }: { propertyTitl
                       placeholder="e.g. Rahul Sharma"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-[#9333ea]"
+                      className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-[#204d9d]"
                     />
                   </div>
 
@@ -307,7 +307,7 @@ export default function PropertyReviewsSection({ propertyTitle }: { propertyTitl
                     <select
                       value={formData.role}
                       onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                      className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none bg-white focus:border-[#9333ea]"
+                      className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none bg-white focus:border-[#204d9d]"
                     >
                       <option value="Owner">Owner</option>
                       <option value="Resident Tenant">Resident Tenant</option>
@@ -326,7 +326,7 @@ export default function PropertyReviewsSection({ propertyTitle }: { propertyTitl
                     placeholder="e.g. Peaceful environment & great construction quality"
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-[#9333ea]"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-[#204d9d]"
                   />
                 </div>
 
@@ -339,7 +339,7 @@ export default function PropertyReviewsSection({ propertyTitle }: { propertyTitl
                     placeholder="Describe locality features, infrastructure, maintenance, and security..."
                     value={formData.comment}
                     onChange={(e) => setFormData({ ...formData, comment: e.target.value })}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-[#9333ea]"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-[#204d9d]"
                   />
                 </div>
 
@@ -347,7 +347,7 @@ export default function PropertyReviewsSection({ propertyTitle }: { propertyTitl
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-extrabold text-sm shadow-md shadow-purple-500/25 transition-all active:scale-[0.99] cursor-pointer"
+                    className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-extrabold text-sm shadow-md shadow-purple-500/25 transition-all active:scale-[0.99] cursor-pointer"
                   >
                     Submit Review
                   </button>

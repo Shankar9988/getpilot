@@ -63,7 +63,7 @@ export default function PropertyAmenities({ amenities = [], propertyTitle }: Pro
           const IconComponent = item.icon || CheckCircle2;
           return (
             <div key={idx} className="flex items-center gap-3.5 group">
-              <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-700 group-hover:text-[#9333ea] group-hover:bg-purple-50 group-hover:border-purple-200 transition-all shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-700 group-hover:text-[#204d9d] group-hover:bg-purple-50 group-hover:border-purple-200 transition-all shrink-0">
                 <IconComponent className="w-5 h-5" />
               </div>
               <span className="text-sm sm:text-base font-bold text-slate-800 group-hover:text-slate-900 transition-colors">
@@ -86,7 +86,7 @@ export default function PropertyAmenities({ amenities = [], propertyTitle }: Pro
 
         <button
           onClick={() => alert(`Downloading brochure with full amenity details for ${propertyTitle || 'property'}...`)}
-          className="inline-flex items-center gap-2 font-bold text-slate-900 hover:text-[#9333ea] underline underline-offset-4 cursor-pointer transition-colors"
+          className="inline-flex items-center gap-2 font-bold text-slate-900 hover:text-[#204d9d] underline underline-offset-4 cursor-pointer transition-colors"
         >
           <FileText className="w-4 h-4 text-slate-700" />
           <span>Download Brochure</span>

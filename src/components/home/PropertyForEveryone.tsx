@@ -10,7 +10,7 @@ export default function PropertyForEveryone() {
       {/* Title with purple underline accent */}
       <div className="mb-6 sm:mb-8">
         <h2 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight">
-          <span className="border-b-4 border-[#9333ea] pb-1 inline-block">We&apos;ve</span> got properties for everyone
+          <span className="border-b-4 border-[#204d9d] pb-1 inline-block">We&apos;ve</span> got properties for everyone
         </h2>
       </div>
 
@@ -58,14 +58,14 @@ export default function PropertyForEveryone() {
         </Link>
 
         {/* CARD 3: CAMPAIGN WIN VOUCHERS BANNER */}
-        <div className="relative h-48 rounded-2xl overflow-hidden shadow-md border border-purple-200/60 bg-gradient-to-br from-[#f3e8ff] via-[#fae8ff] to-[#fce7f3] p-5 flex items-center justify-between transition-all hover:shadow-2xl">
+        <div className="relative h-48 rounded-2xl overflow-hidden shadow-md border border-purple-200/60 bg-gradient-to-br from-[#e7effd] via-[#eaf1fc] to-[#fff4d5] p-5 flex items-center justify-between transition-all hover:shadow-2xl">
           <div className="space-y-2 max-w-[60%] z-10">
             <p className="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
-              Share your <span className="font-extrabold text-[#9333ea]">#ShreejiPlotLifeBadlo</span> story and <span className="font-black">WIN</span> vouchers worth <span className="font-black text-slate-900">₹5000</span>
+              Share your <span className="font-extrabold text-[#204d9d]">#ShreejiPlotLifeBadlo</span> story and <span className="font-black">WIN</span> vouchers worth <span className="font-black text-slate-900">₹5000</span>
             </p>
             <Link
               href="/contact"
-              className="inline-block bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-extrabold text-xs px-4 py-2 rounded-full shadow-md transition-all active:scale-95"
+              className="inline-block bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-extrabold text-xs px-4 py-2 rounded-full shadow-md transition-all active:scale-95"
             >
               Click Here
             </Link>

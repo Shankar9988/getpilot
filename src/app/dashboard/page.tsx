@@ -93,7 +93,7 @@ export default function DashboardOverviewPage() {
 
         <Link
           href="/post-property"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg shadow-purple-950/40 transition-all shrink-0"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow-lg shadow-purple-950/40 transition-all shrink-0"
         >
           <PlusCircle className="w-4 h-4" />
           <span>Post New Property</span>
@@ -130,7 +130,7 @@ export default function DashboardOverviewPage() {
           </div>
           <Link
             href="/dashboard/properties"
-            className="text-xs font-bold text-[#9333ea] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-[#204d9d] hover:underline flex items-center gap-1"
           >
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5" />

@@ -43,7 +43,7 @@ export default function UserMembershipHistoryPage() {
   return (
     <div className="space-y-8">
       {/* Active Plan Details Card */}
-      <div className="bg-gradient-to-br from-[#2e1065] via-[#1e1035] to-[#0f0720] rounded-3xl p-6 sm:p-8 border border-purple-500/30 text-white shadow-xl space-y-6">
+      <div className="bg-gradient-to-br from-[#102653] via-[#0a1b3b] to-[#061227] rounded-3xl p-6 sm:p-8 border border-purple-500/30 text-white shadow-xl space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-purple-500/20 pb-6">
           <div className="space-y-1">
             <span className="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold border border-amber-400/30">
@@ -60,7 +60,7 @@ export default function UserMembershipHistoryPage() {
 
           <Link
             href="/prime"
-            className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-extrabold text-xs shadow-lg flex items-center justify-center gap-2 transition-all shrink-0"
+            className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-extrabold text-xs shadow-lg flex items-center justify-center gap-2 transition-all shrink-0"
           >
             <span>Upgrade / Renew Plan</span>
             <ArrowRight className="w-4 h-4" />
@@ -136,7 +136,7 @@ export default function UserMembershipHistoryPage() {
                   <td className="py-3.5 px-3 text-right">
                     <button
                       onClick={() => alert(`Downloading Invoice Receipt ${item.id}`)}
-                      className="inline-flex items-center gap-1 text-[#9333ea] hover:underline font-bold text-xs cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[#204d9d] hover:underline font-bold text-xs cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Receipt PDF</span>

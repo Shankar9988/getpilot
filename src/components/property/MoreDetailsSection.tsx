@@ -122,7 +122,7 @@ export default function MoreDetailsSection({ property, onContactClick }: MoreDet
               <span>Estimated EMI: ₹{calculateEmi()}</span>
               <Info className="w-3.5 h-3.5 text-slate-400" />
             </div>
-            <a href="#inquiry-form" className="inline-block text-xs font-bold text-[#9333ea] underline hover:text-purple-700">
+            <a href="#inquiry-form" className="inline-block text-xs font-bold text-[#204d9d] underline hover:text-purple-700">
               Apply for Home Loan
             </a>
             {/* Bank Badges */}
@@ -155,7 +155,7 @@ export default function MoreDetailsSection({ property, onContactClick }: MoreDet
         {property.description && property.description.length > 150 && (
           <button
             onClick={() => setReadMore(!readMore)}
-            className="text-xs font-bold text-[#9333ea] hover:underline cursor-pointer focus:outline-none"
+            className="text-xs font-bold text-[#204d9d] hover:underline cursor-pointer focus:outline-none"
           >
             {readMore ? 'Read less' : 'Read more'}
           </button>
@@ -169,7 +169,7 @@ export default function MoreDetailsSection({ property, onContactClick }: MoreDet
             const formEl = document.getElementById('inquiry-form');
             if (formEl) formEl.scrollIntoView({ behavior: 'smooth' });
           })}
-          className="py-3.5 px-8 rounded-full bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-black text-sm shadow-md shadow-purple-500/25 transition-all active:scale-[0.99] cursor-pointer"
+          className="py-3.5 px-8 rounded-full bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-black text-sm shadow-md shadow-purple-500/25 transition-all active:scale-[0.99] cursor-pointer"
         >
           Contact Owner
         </button>

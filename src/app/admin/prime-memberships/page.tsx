@@ -185,7 +185,7 @@ export default function AdminPrimeMembershipsPage() {
           <h2 className="text-lg font-black text-slate-900">Configured Membership Plans ({plans.length})</h2>
           <button
             onClick={() => handleOpenPlanModal()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] text-white text-xs font-bold shadow-md hover:opacity-95 transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] text-white text-xs font-bold shadow-md hover:opacity-95 transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Plan</span>
@@ -198,7 +198,7 @@ export default function AdminPrimeMembershipsPage() {
               key={p.id}
               className={`p-6 rounded-3xl border shadow-xs space-y-3 relative ${
                 p.isRecommended
-                  ? 'bg-gradient-to-br from-[#2e1065] via-[#1e1035] to-[#0f0720] border-purple-500/30 text-white shadow-md'
+                  ? 'bg-gradient-to-br from-[#102653] via-[#0a1b3b] to-[#061227] border-purple-500/30 text-white shadow-md'
                   : 'bg-white border-slate-200/80 text-slate-900'
               }`}
             >
@@ -252,7 +252,7 @@ export default function AdminPrimeMembershipsPage() {
               placeholder="Search subscriber name or email..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-[#9333ea]"
+              className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none focus:border-[#204d9d]"
             />
           </div>
         </div>
@@ -288,7 +288,7 @@ export default function AdminPrimeMembershipsPage() {
                   <select
                     value={sub.plan}
                     onChange={(e) => handleUpdateSubscriberPlan(sub.id, e.target.value)}
-                    className="p-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 outline-none bg-white focus:border-[#9333ea]"
+                    className="p-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-900 outline-none bg-white focus:border-[#204d9d]"
                   >
                     {plans.map((p) => (
                       <option key={p.id} value={p.name}>Change to {p.name}</option>
@@ -330,7 +330,7 @@ export default function AdminPrimeMembershipsPage() {
                   value={planFormData.name}
                   onChange={(e) => setPlanFormData({ ...planFormData, name: e.target.value })}
                   placeholder="e.g. Ultra Pro"
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#9333ea]"
+                  className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#204d9d]"
                 />
               </div>
 
@@ -343,7 +343,7 @@ export default function AdminPrimeMembershipsPage() {
                     value={planFormData.price}
                     onChange={(e) => setPlanFormData({ ...planFormData, price: e.target.value })}
                     placeholder="e.g. ₹ 499"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#9333ea]"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#204d9d]"
                   />
                 </div>
 
@@ -354,7 +354,7 @@ export default function AdminPrimeMembershipsPage() {
                     value={planFormData.originalPrice}
                     onChange={(e) => setPlanFormData({ ...planFormData, originalPrice: e.target.value })}
                     placeholder="e.g. ₹ 998"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#9333ea]"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#204d9d]"
                   />
                 </div>
               </div>
@@ -368,7 +368,7 @@ export default function AdminPrimeMembershipsPage() {
                     value={planFormData.limit}
                     onChange={(e) => setPlanFormData({ ...planFormData, limit: e.target.value })}
                     placeholder="e.g. Unlimited Listings"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#9333ea]"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#204d9d]"
                   />
                 </div>
 
@@ -380,7 +380,7 @@ export default function AdminPrimeMembershipsPage() {
                     value={planFormData.validity}
                     onChange={(e) => setPlanFormData({ ...planFormData, validity: e.target.value })}
                     placeholder="e.g. 1 Year"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#9333ea]"
+                    className="w-full p-2.5 rounded-xl border border-slate-200 text-slate-900 outline-none focus:border-[#204d9d]"
                   />
                 </div>
               </div>
@@ -395,7 +395,7 @@ export default function AdminPrimeMembershipsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] text-white font-bold shadow-md hover:opacity-95"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] text-white font-bold shadow-md hover:opacity-95"
                 >
                   Save Plan Changes
                 </button>

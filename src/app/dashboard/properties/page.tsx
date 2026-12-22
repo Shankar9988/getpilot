@@ -76,7 +76,7 @@ export default function MyPropertiesPage() {
 
         <Link
           href="/post-property"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white text-xs font-bold shadow-md transition-all"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white text-xs font-bold shadow-md transition-all"
         >
           <PlusCircle className="w-4 h-4 text-white" />
           <span>Post New Property</span>

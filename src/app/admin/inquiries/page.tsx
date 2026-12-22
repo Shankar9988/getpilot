@@ -56,7 +56,7 @@ export default function AdminInquiriesPage() {
                   <span className="truncate max-w-sm">Property: {inq.property.title}</span>
                   <Link
                     href={`/property/${inq.property.slug}`}
-                    className="text-[#9333ea] hover:underline flex items-center gap-1 shrink-0"
+                    className="text-[#204d9d] hover:underline flex items-center gap-1 shrink-0"
                   >
                     <span>View Listing</span>
                     <ExternalLink className="w-3 h-3" />

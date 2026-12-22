@@ -38,7 +38,7 @@ export default function DashboardSidebar() {
       <div className="space-y-6">
         {/* User Card */}
         <div className="flex items-center gap-3 p-3 rounded-2xl bg-purple-50/70 border border-purple-100">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] text-white font-bold flex items-center justify-center text-sm shadow-md shrink-0 overflow-hidden">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] text-white font-bold flex items-center justify-center text-sm shadow-md shrink-0 overflow-hidden">
             {user?.avatar ? (
               <img src={user.avatar} alt={user.name} className="w-full h-full object-cover" />
             ) : (
@@ -47,8 +47,8 @@ export default function DashboardSidebar() {
           </div>
           <div className="truncate">
             <div className="text-xs font-bold text-slate-900 truncate">{user?.name}</div>
-            <div className="text-[10px] font-semibold text-[#9333ea] uppercase tracking-wider flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#9333ea]" />
+            <div className="text-[10px] font-semibold text-[#204d9d] uppercase tracking-wider flex items-center gap-1">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#204d9d]" />
               <span>{user?.role} Account</span>
             </div>
           </div>
@@ -65,7 +65,7 @@ export default function DashboardSidebar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white text-xs font-bold shadow-md transition-all my-2"
+                  className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white text-xs font-bold shadow-md transition-all my-2"
                 >
                   <Icon className="w-4 h-4 text-white" />
                   <span>{link.label}</span>
@@ -83,7 +83,7 @@ export default function DashboardSidebar() {
                     : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${active ? 'text-[#9333ea]' : 'text-slate-400'}`} />
+                <Icon className={`w-4 h-4 ${active ? 'text-[#204d9d]' : 'text-slate-400'}`} />
                 <span>{link.label}</span>
               </Link>
             );

@@ -1,18 +1,66 @@
 @import "tailwindcss";
 
+/* Existing accent utilities share the logo's navy and royal-blue palette. */
+@theme {
+  --color-purple-50: #f2f6fd;
+  --color-purple-100: #e8effc;
+  --color-purple-200: #cfdef7;
+  --color-purple-300: #a9c3ef;
+  --color-purple-400: #799fdf;
+  --color-purple-500: #4877c6;
+  --color-purple-600: #2e5baa;
+  --color-purple-700: #204d9d;
+  --color-purple-800: #183d80;
+  --color-purple-900: #142e60;
+  --color-purple-950: #0b1937;
+  --color-violet-50: #f2f6fd;
+  --color-violet-100: #e8effc;
+  --color-violet-200: #cfdef7;
+  --color-violet-300: #a9c3ef;
+  --color-violet-400: #799fdf;
+  --color-violet-500: #4877c6;
+  --color-violet-600: #2e5baa;
+  --color-violet-700: #204d9d;
+  --color-violet-800: #183d80;
+  --color-violet-900: #142e60;
+  --color-violet-950: #0b1937;
+  --color-indigo-50: #f2f6fd;
+  --color-indigo-100: #e8effc;
+  --color-indigo-200: #cfdef7;
+  --color-indigo-300: #a9c3ef;
+  --color-indigo-400: #799fdf;
+  --color-indigo-500: #4877c6;
+  --color-indigo-600: #2e5baa;
+  --color-indigo-700: #204d9d;
+  --color-indigo-800: #183d80;
+  --color-indigo-900: #142e60;
+  --color-indigo-950: #0b1937;
+  --color-fuchsia-50: #f2f6fd;
+  --color-fuchsia-100: #e8effc;
+  --color-fuchsia-200: #cfdef7;
+  --color-fuchsia-300: #a9c3ef;
+  --color-fuchsia-400: #799fdf;
+  --color-fuchsia-500: #4877c6;
+  --color-fuchsia-600: #2e5baa;
+  --color-fuchsia-700: #204d9d;
+  --color-fuchsia-800: #183d80;
+  --color-fuchsia-900: #142e60;
+  --color-fuchsia-950: #0b1937;
+}
+
 :root {
   --font-sans: "Open Sans", serif;
   
-  /* Primary Violet & Indigo Gradient Palette */
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #4f46e5 50%, #3b82f6 100%);
+  /* Primary navy and royal-blue palette */
+  --primary: #204d9d;
+  --primary-hover: #183d80;
+  --primary-gradient: linear-gradient(135deg, #123776 0%, #204d9d 50%, #285cb2 100%);
   
   /* Accent & Badges */
-  --accent-purple: #7c3aed;
-  --accent-pink: #ec4899;
+  --accent-purple: #123776;
+  --accent-pink: #e8ad35;
   --accent-cyan: #06b6d4;
-  --accent-gold: #f59e0b;
+  --accent-gold: #edb73e;
   --accent-green: #10b981;
   
   /* Dark Navy & Typography */
@@ -24,7 +72,7 @@
   /* Clean Canvas & Light Surfaces */
   --background: #f8fafc;
   --surface: #ffffff;
-  --surface-subtle: #f5f3ff;
+  --surface-subtle: #f2f6fd;
   --border: #f1f5f9;
   --border-subtle: #e2e8f0;
 }
@@ -66,7 +114,7 @@ select {
 
 /* Reference Design Shadows & Glows */
 .nestoria-hero-shadow {
-  box-shadow: 0 30px 60px -12px rgba(79, 70, 229, 0.15), 0 18px 36px -18px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 30px 60px -12px rgba(32, 77, 157, 0.15), 0 18px 36px -18px rgba(15, 23, 42, 0.12);
 }
 
 .nestoria-card-shadow {
@@ -79,30 +127,30 @@ select {
 
 .nestoria-card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 20px 40px -10px rgba(32, 77, 157, 0.12), 0 8px 16px -4px rgba(15, 23, 42, 0.06);
 }
 
 .pill-search-shadow {
-  box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.12), 0 10px 25px -5px rgba(79, 70, 229, 0.08);
+  box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.12), 0 10px 25px -5px rgba(32, 77, 157, 0.08);
 }
 
 /* Gradient text utility */
 .text-gradient-purple {
-  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 60%, #6366f1 100%);
+  background: linear-gradient(135deg, #123776 0%, #204d9d 60%, #3566b7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* Reference Gradient Buttons */
 .btn-gradient-purple {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%);
+  background: linear-gradient(135deg, #3566b7 0%, #204d9d 50%, #183d80 100%);
   color: #ffffff;
   transition: all 0.25s ease;
 }
 
 .btn-gradient-purple:hover {
-  background: linear-gradient(135deg, #7c3aed 0%, #6366f1 50%, #4f46e5 100%);
-  box-shadow: 0 8px 25px -4px rgba(99, 102, 241, 0.45);
+  background: linear-gradient(135deg, #123776 0%, #3566b7 50%, #204d9d 100%);
+  box-shadow: 0 8px 25px -4px rgba(53, 102, 183, 0.45);
   transform: translateY(-1px);
 }
 

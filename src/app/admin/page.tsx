@@ -36,24 +36,24 @@ export default function AdminDashboardPage() {
   const stats = data?.stats || {};
 
   const statCards = [
-    { label: 'Total Listed Properties', value: stats.total_properties || 18, icon: Building, color: 'from-[#7c3aed] to-[#c026d3]', growth: '+14% this month' },
+    { label: 'Total Listed Properties', value: stats.total_properties || 18, icon: Building, color: 'from-[#123776] to-[#102d68]', growth: '+14% this month' },
     { label: 'Verified Properties', value: stats.verified_properties || 14, icon: ShieldCheck, color: 'from-emerald-500 to-teal-600', growth: '82% verified rate' },
     { label: 'Pending Audits Queue', value: stats.pending_properties || 3, icon: Clock, color: 'from-amber-500 to-orange-600', growth: 'Action required' },
     { label: 'Active Prime Members', value: 12, icon: Crown, color: 'from-amber-400 to-amber-600', growth: '👑 Gold Badge' },
-    { label: 'Registered Users & Agents', value: stats.total_users || 45, icon: Users, color: 'from-[#7c3aed] to-[#a855f7]', growth: 'Active ecosystem' },
+    { label: 'Registered Users & Agents', value: stats.total_users || 45, icon: Users, color: 'from-[#123776] to-[#2454a8]', growth: 'Active ecosystem' },
     { label: 'Total Buyer Inquiries', value: stats.total_inquiries || 28, icon: MessageSquare, color: 'from-sky-500 to-purple-600', growth: 'High engagement' },
   ];
 
   return (
     <div className="space-y-8 pb-10">
       {/* Superadmin Hero Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-[#2e1065] via-[#1e1035] to-[#0f0720] text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-purple-500/30 space-y-6">
+      <div className="relative overflow-hidden bg-gradient-to-r from-[#102653] via-[#0a1b3b] to-[#061227] text-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-purple-500/30 space-y-6">
         <div className="absolute top-0 right-0 -mt-10 -mr-10 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 -mb-10 w-80 h-80 bg-pink-600/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] text-white text-xs font-black uppercase tracking-wider shadow-md">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] text-white text-xs font-black uppercase tracking-wider shadow-md">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Superadmin Control Desk</span>
             </div>
@@ -69,7 +69,7 @@ export default function AdminDashboardPage() {
           <div className="flex flex-wrap lg:flex-col gap-3 shrink-0">
             <Link
               href="/admin/property-verification"
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white text-xs font-extrabold shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white text-xs font-extrabold shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>Property Audits ({stats.pending_properties || 3} Pending)</span>
@@ -122,7 +122,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               href="/admin/properties"
-              className="text-xs font-bold text-[#9333ea] hover:underline flex items-center gap-1"
+              className="text-xs font-bold text-[#204d9d] hover:underline flex items-center gap-1"
             >
               <span>View All Properties</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -164,7 +164,7 @@ export default function AdminDashboardPage() {
                     <Link
                       href={`/property/${prop.slug}`}
                       target="_blank"
-                      className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-[#9333ea] text-xs font-bold shadow-2xs flex items-center gap-1 transition-colors"
+                      className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-[#204d9d] text-xs font-bold shadow-2xs flex items-center gap-1 transition-colors"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>View Live</span>
@@ -183,7 +183,7 @@ export default function AdminDashboardPage() {
         {/* Verification & Quick Control Sidebar (1 col) */}
         <div className="space-y-6">
           {/* Verification Audit Desk Box */}
-          <div className="bg-gradient-to-br from-[#2e1065] via-[#1e1035] to-[#0f0720] text-white rounded-3xl p-6 border border-purple-500/30 shadow-xl space-y-4">
+          <div className="bg-gradient-to-br from-[#102653] via-[#0a1b3b] to-[#061227] text-white rounded-3xl p-6 border border-purple-500/30 shadow-xl space-y-4">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-amber-400 text-xs font-bold uppercase">
                 <ShieldCheck className="w-4 h-4 text-amber-400" />
@@ -201,13 +201,13 @@ export default function AdminDashboardPage() {
                 <span>{stats.pending_properties || 3} Properties</span>
               </div>
               <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-                <div className="bg-gradient-to-r from-[#7c3aed] to-[#c026d3] h-full rounded-full w-[70%]" />
+                <div className="bg-gradient-to-r from-[#123776] to-[#102d68] h-full rounded-full w-[70%]" />
               </div>
             </div>
 
             <Link
               href="/admin/property-verification"
-              className="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white text-xs font-black shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white text-xs font-black shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <span>Review Verification Desk</span>
               <ArrowRight className="w-4 h-4" />
@@ -230,7 +230,7 @@ export default function AdminDashboardPage() {
             </p>
             <Link
               href="/admin/prime-memberships"
-              className="w-full py-2.5 px-4 rounded-xl border border-purple-200 bg-purple-50 hover:bg-purple-100 text-[#9333ea] text-xs font-black shadow-2xs flex items-center justify-center gap-2 transition-all"
+              className="w-full py-2.5 px-4 rounded-xl border border-purple-200 bg-purple-50 hover:bg-purple-100 text-[#204d9d] text-xs font-black shadow-2xs flex items-center justify-center gap-2 transition-all"
             >
               <span>Manage Prime Plans & Users</span>
               <ArrowRight className="w-3.5 h-3.5" />

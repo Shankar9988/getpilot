@@ -65,11 +65,11 @@ export default function RegisterPage() {
       <div className="w-full max-w-lg bg-white rounded-3xl p-8 border border-slate-200/80 shadow-xl space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] text-white flex items-center justify-center mx-auto shadow-md">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] text-white flex items-center justify-center mx-auto shadow-md">
             <Building2 className="w-6 h-6 text-white" />
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Create Your <span className="text-[#9333ea]">Shreeji Plot</span> Account
+            Create Your <span className="text-[#204d9d]">Shreeji Plot</span> Account
           </h1>
           <p className="text-xs text-slate-500 font-medium">
             Join thousands of verified home buyers, owners, and registered RERA advisors.
@@ -84,7 +84,7 @@ export default function RegisterPage() {
               <label
                 className={`p-3 rounded-xl border text-center cursor-pointer text-xs font-extrabold transition-all ${
                   selectedRole === 'user'
-                    ? 'border-[#9333ea] bg-purple-50 text-[#9333ea] shadow-xs'
+                    ? 'border-[#204d9d] bg-purple-50 text-[#204d9d] shadow-xs'
                     : 'border-slate-200 bg-slate-50 text-slate-700'
                 }`}
               >
@@ -100,7 +100,7 @@ export default function RegisterPage() {
               <label
                 className={`p-3 rounded-xl border text-center cursor-pointer text-xs font-extrabold transition-all ${
                   selectedRole === 'agent'
-                    ? 'border-[#9333ea] bg-purple-50 text-[#9333ea] shadow-xs'
+                    ? 'border-[#204d9d] bg-purple-50 text-[#204d9d] shadow-xs'
                     : 'border-slate-200 bg-slate-50 text-slate-700'
                 }`}
               >
@@ -221,7 +221,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-extrabold text-sm shadow-md shadow-purple-500/25 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-extrabold text-sm shadow-md shadow-purple-500/25 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
           >
             <UserPlus className="w-4 h-4" />
             <span>{loading ? 'Creating Account...' : 'Complete Registration'}</span>
@@ -230,7 +230,7 @@ export default function RegisterPage() {
 
         <div className="text-center text-xs text-slate-500 font-medium">
           Already registered?{' '}
-          <Link href="/login" className="font-bold text-[#9333ea] hover:underline">
+          <Link href="/login" className="font-bold text-[#204d9d] hover:underline">
             Log in here
           </Link>
         </div>

@@ -106,7 +106,7 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
   if (notFoundState || !property) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-16 space-y-6 max-w-md mx-auto">
-        <div className="w-16 h-16 rounded-3xl bg-purple-50 text-[#9333ea] flex items-center justify-center shadow-inner">
+        <div className="w-16 h-16 rounded-3xl bg-purple-50 text-[#204d9d] flex items-center justify-center shadow-inner">
           <Home className="w-8 h-8" />
         </div>
         <div className="space-y-2">
@@ -117,7 +117,7 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
         </div>
         <Link
           href="/buy"
-          className="inline-flex items-center gap-2 py-3 px-6 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] text-white text-xs font-extrabold shadow-md hover:opacity-95 transition-all"
+          className="inline-flex items-center gap-2 py-3 px-6 rounded-xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] text-white text-xs font-extrabold shadow-md hover:opacity-95 transition-all"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Browse All Verified Properties</span>
@@ -192,7 +192,7 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
                 {property.property_type?.name || 'Property'}
               </span>
               {property.is_verified && (
-                <span className="px-3 py-1 rounded-full bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] text-white text-xs font-bold flex items-center gap-1 shadow-xs">
+                <span className="px-3 py-1 rounded-full bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] text-white text-xs font-bold flex items-center gap-1 shadow-xs">
                   <ShieldCheck className="w-3.5 h-3.5" /> Verified Listing
                 </span>
               )}
@@ -210,7 +210,7 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
 
             {/* Location */}
             <div className="flex items-center gap-2 text-sm text-slate-600">
-              <MapPin className="w-4 h-4 text-[#9333ea] shrink-0" />
+              <MapPin className="w-4 h-4 text-[#204d9d] shrink-0" />
               <span className="font-medium">{locationFullText}</span>
             </div>
           </div>
@@ -281,14 +281,14 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
 
             <div className="space-y-1">
               <div className="text-xs font-semibold text-slate-500">Developer / Seller</div>
-              <div className="text-base font-extrabold text-slate-900 underline underline-offset-4 decoration-slate-400 hover:decoration-[#9333ea] transition-colors cursor-pointer truncate">
+              <div className="text-base font-extrabold text-slate-900 underline underline-offset-4 decoration-slate-400 hover:decoration-[#204d9d] transition-colors cursor-pointer truncate">
                 {property.seller?.company_name || property.seller?.name || 'Expat Properties'}
               </div>
             </div>
 
             <div className="space-y-1">
               <div className="text-xs font-semibold text-slate-500">Project</div>
-              <div className="text-base font-extrabold text-slate-900 underline underline-offset-4 decoration-slate-400 hover:decoration-[#9333ea] transition-colors cursor-pointer line-clamp-2">
+              <div className="text-base font-extrabold text-slate-900 underline underline-offset-4 decoration-slate-400 hover:decoration-[#204d9d] transition-colors cursor-pointer line-clamp-2">
                 {property.title}
               </div>
             </div>
@@ -362,7 +362,7 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
                     </div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-lg font-black text-slate-900">{property.seller.name}</h3>
-                      <CheckCircle2 className="w-4 h-4 text-[#9333ea] fill-purple-100" />
+                      <CheckCircle2 className="w-4 h-4 text-[#204d9d] fill-purple-100" />
                     </div>
                     <p className="text-xs font-bold text-slate-600 tracking-wider">
                       {showPhone ? property.seller.phone || '+91 98765 01234' : `+91-${getMaskedPhone(property.seller.phone)}`}
@@ -379,7 +379,7 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
                     {!showPhone ? (
                       <button
                         onClick={() => setShowPhone(true)}
-                        className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-extrabold text-sm shadow-md shadow-purple-500/25 transition-all active:scale-[0.99] cursor-pointer"
+                        className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-extrabold text-sm shadow-md shadow-purple-500/25 transition-all active:scale-[0.99] cursor-pointer"
                       >
                         Get Phone No.
                       </button>
@@ -400,16 +400,16 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
                   onClick={() => alert(`Downloading official brochure for ${property.title}...`)}
                   className="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs hover:shadow-md transition-all cursor-pointer flex items-center gap-4 group"
                 >
-                  <div className="w-12 h-12 rounded-2xl border-2 border-slate-900 group-hover:border-[#9333ea] flex items-center justify-center text-slate-900 group-hover:text-[#9333ea] transition-colors shrink-0">
+                  <div className="w-12 h-12 rounded-2xl border-2 border-slate-900 group-hover:border-[#204d9d] flex items-center justify-center text-slate-900 group-hover:text-[#204d9d] transition-colors shrink-0">
                     <FileText className="w-6 h-6" />
                   </div>
                   <div className="flex-1">
-                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#9333ea] transition-colors">
+                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#204d9d] transition-colors">
                       Download Brochure
                     </h4>
                     <p className="text-[11px] text-slate-500 font-medium">Floor plans & verified specs PDF</p>
                   </div>
-                  <Download className="w-4 h-4 text-slate-400 group-hover:text-[#9333ea] transition-colors" />
+                  <Download className="w-4 h-4 text-slate-400 group-hover:text-[#204d9d] transition-colors" />
                 </div>
               </div>
             )}

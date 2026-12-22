@@ -19,7 +19,7 @@ export default function PrimeMembershipPage() {
   return (
     <div className="min-h-screen bg-[#fafafa] text-slate-900 flex flex-col justify-between relative overflow-hidden">
       {/* Background Soft Purple Glow Overlay */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] bg-gradient-to-b from-[#7c3aed]/10 via-[#c026d3]/5 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[500px] bg-gradient-to-b from-[#123776]/10 via-[#102d68]/5 to-transparent blur-3xl pointer-events-none" />
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10 space-y-10">
         {/* Header Title Section */}
@@ -113,7 +113,7 @@ export default function PrimeMembershipPage() {
                   <div className="text-2xl font-black text-slate-900">₹ 0</div>
                   <div className="text-[11px] text-slate-500 font-medium">2 Property Listings</div>
                 </div>
-                <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${selectedPlan === 'free' ? 'border-[#9333ea] bg-[#9333ea] text-white' : 'border-slate-300'}`}>
+                <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${selectedPlan === 'free' ? 'border-[#204d9d] bg-[#204d9d] text-white' : 'border-slate-300'}`}>
                   {selectedPlan === 'free' && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                 </div>
               </div>
@@ -138,7 +138,7 @@ export default function PrimeMembershipPage() {
                   </div>
                   <div className="text-[11px] text-slate-500 font-medium">10 Property Listings</div>
                 </div>
-                <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${selectedPlan === 'basic' ? 'border-[#9333ea] bg-[#9333ea] text-white' : 'border-slate-300'}`}>
+                <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${selectedPlan === 'basic' ? 'border-[#204d9d] bg-[#204d9d] text-white' : 'border-slate-300'}`}>
                   {selectedPlan === 'basic' && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                 </div>
               </div>
@@ -177,7 +177,7 @@ export default function PrimeMembershipPage() {
             <div className="flex justify-end">
               <Link
                 href="/contact"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-extrabold text-sm shadow-xl flex items-center justify-center gap-3 transition-all active:scale-[0.98] cursor-pointer"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-extrabold text-sm shadow-xl flex items-center justify-center gap-3 transition-all active:scale-[0.98] cursor-pointer"
               >
                 <span>Ask about {plans[selectedPlan].name} ({plans[selectedPlan].price})</span>
                 <ArrowRight className="w-4 h-4" />
@@ -200,7 +200,7 @@ export default function PrimeMembershipPage() {
 
           <Link
             href="/contact"
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#c026d3] hover:opacity-95 text-white font-extrabold text-xs text-center transition-all shadow-md shrink-0"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-extrabold text-xs text-center transition-all shadow-md shrink-0"
           >
             Request a Callback
           </Link>
