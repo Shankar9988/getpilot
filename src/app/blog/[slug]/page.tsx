@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Clock3 } from 'lucide-react';
+import ArticleBody from '@/components/blog/ArticleBody';
 import { blogsApi } from '@/lib/api/blogs';
 import { ApiError } from '@/lib/api/client';
 import type { Blog } from '@/types/api';
@@ -66,7 +67,6 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const position = latest.findIndex((article) => article.slug === blog.slug);
   const older = position >= 0 ? latest[position + 1] : undefined;
   const newer = position > 0 ? latest[position - 1] : undefined;
-  const blocks = (blog.content || blog.excerpt || '').split(/\r?\n\s*\r?\n/).filter((block) => block.trim());
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
@@ -92,16 +92,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             </header>
             <img src={blog.featured_image || fallbackImage} alt="" fetchPriority="high" className="mt-7 aspect-[16/10] w-full rounded-xl bg-slate-100 object-cover" />
 
-            <div className="mt-8 space-y-5 break-words text-base leading-8 text-slate-700 sm:text-[1.075rem]">
-              {blocks.map((block, index) => {
-                if (/^#{1,3}\s/.test(block)) {
-                  return <h2 key={index} className="pt-2 text-xl font-bold leading-snug text-slate-950 sm:text-2xl">{block.replace(/^#{1,3}\s+/, '')}</h2>;
-                }
-                if (block.startsWith('> ')) {
-                  return <blockquote key={index} className="rounded-r-xl border-l-4 border-purple-600 bg-purple-50 px-5 py-4 italic text-purple-950">{block.replace(/^>\s?/gm, '')}</blockquote>;
-                }
-                return <p className="whitespace-pre-line" key={index}>{block}</p>;
-              })}
+            <div className="mt-8">
+              <ArticleBody content={blog.content || blog.excerpt || ''} />
             </div>
           </article>
 

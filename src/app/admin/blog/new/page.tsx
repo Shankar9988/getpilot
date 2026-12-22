@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Eye, Heading2, ImagePlus, Quote, Send } from 'lucide-react';
+import { ArrowLeft, Bold, Eye, Heading2, ImagePlus, Italic, List, ListOrdered, Quote, Send } from 'lucide-react';
+import ArticleBody from '@/components/blog/ArticleBody';
 import { adminApi } from '@/lib/api/admin';
 import { blogsApi } from '@/lib/api/blogs';
 import { mediaApi } from '@/lib/api/media';
@@ -71,13 +72,28 @@ export default function NewArticlePage() {
     }
   }
 
+  function wrapSelection(marker: string) {
+    const input = editor.current;
+    if (!input) return;
+    const { selectionStart: start, selectionEnd: end } = input;
+    update('content', draft.content.slice(0, start) + marker + draft.content.slice(start, end) + marker + draft.content.slice(end));
+    requestAnimationFrame(() => {
+      input.focus();
+      input.setSelectionRange(start + marker.length, end + marker.length);
+    });
+  }
+
   function addBlock(marker: string) {
     const input = editor.current;
     if (!input) return;
     const { selectionStart: start, selectionEnd: end } = input;
     const before = draft.content.slice(0, start);
     const after = draft.content.slice(end);
-    const inserted = (before.trimEnd() ? '\n\n' : '') + marker + draft.content.slice(start, end);
+    const selection = draft.content.slice(start, end);
+    const formatted = marker === '- ' || marker === '1. '
+      ? selection.split(/\r?\n/).map((line, index) => (marker === '- ' ? marker : `${index + 1}. `) + line).join('\n')
+      : marker + selection;
+    const inserted = (before.trimEnd() ? '\n\n' : '') + formatted;
     const remainder = after.trimStart() ? '\n\n' + after.trimStart() : '';
     const leading = before.trimEnd();
     update('content', leading + inserted + remainder);
@@ -146,7 +162,11 @@ export default function NewArticlePage() {
 
           <section className={`${panel} overflow-hidden`} aria-label="Article editor">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-3 py-2">
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Article formatting">
+                <button type="button" aria-label="Bold" title="Bold" onClick={() => wrapSelection('**')} disabled={preview} className={secondary}><Bold size={16} aria-hidden="true" /></button>
+                <button type="button" aria-label="Italic" title="Italic" onClick={() => wrapSelection('*')} disabled={preview} className={secondary}><Italic size={16} aria-hidden="true" /></button>
+                <button type="button" aria-label="Bulleted list" title="Bulleted list" onClick={() => addBlock('- ')} disabled={preview} className={secondary}><List size={16} aria-hidden="true" /></button>
+                <button type="button" aria-label="Numbered list" title="Numbered list" onClick={() => addBlock('1. ')} disabled={preview} className={secondary}><ListOrdered size={16} aria-hidden="true" /></button>
                 <button type="button" onClick={() => addBlock('## ')} disabled={preview} className={secondary}><Heading2 size={16} aria-hidden="true" /> Heading</button>
                 <button type="button" onClick={() => addBlock('> ')} disabled={preview} className={secondary}><Quote size={16} aria-hidden="true" /> Quote</button>
               </div>
@@ -157,11 +177,7 @@ export default function NewArticlePage() {
             {preview && (
               <div className="min-h-80 space-y-4 p-5 sm:p-7">
                 <h2 className="text-2xl font-bold text-slate-950">{draft.title || 'Untitled article'}</h2>
-                {draft.content.trim() ? draft.content.split(/\r?\n\s*\r?\n/).map((part, index) => {
-                  if (/^#{1,3}\s/.test(part)) return <h3 key={index} className="text-lg font-bold">{part.replace(/^#{1,3}\s+/, '')}</h3>;
-                  if (part.startsWith('> ')) return <blockquote key={index} className="border-l-4 border-purple-600 bg-purple-50 p-3 italic">{part.replace(/^>\s?/gm, '')}</blockquote>;
-                  return <p key={index} className="whitespace-pre-line text-sm leading-7 text-slate-700">{part}</p>;
-                }) : <p className="text-sm text-slate-500">Your article preview will appear here.</p>}
+                {draft.content.trim() ? <ArticleBody content={draft.content} /> : <p className="text-sm text-slate-500">Your article preview will appear here.</p>}
               </div>
             )}
             <textarea
