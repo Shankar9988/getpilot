@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
-import { Building2, Mail, Lock, LogIn } from 'lucide-react';
+import { Building2, Eye, EyeOff, Mail, Lock, LogIn } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
 const loginSchema = z.object({
@@ -20,6 +20,7 @@ export default function LoginForm({ admin = false, redirect = '/dashboard' }: { 
   const router = useRouter();
   const { login } = useAuth();
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -89,11 +90,20 @@ export default function LoginForm({ admin = false, redirect = '/dashboard' }: { 
             <input
               id="login-password"
               autoComplete="current-password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
 
               {...register('password')}
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:border-[#9333ea] focus:ring-1 focus:ring-[#9333ea] outline-none font-medium"
+              className="w-full pl-10 pr-12 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:border-[#9333ea] focus:ring-1 focus:ring-[#9333ea] outline-none font-medium"
             />
+            <button
+              type="button"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-controls="login-password"
+              onClick={() => setShowPassword((visible) => !visible)}
+              className="absolute inset-y-0 right-1 flex w-10 items-center justify-center rounded-lg text-slate-500 hover:text-purple-700 focus-visible:outline-2 focus-visible:outline-purple-700"
+            >
+              {showPassword ? <EyeOff aria-hidden="true" size={18} /> : <Eye aria-hidden="true" size={18} />}
+            </button>
           </div>
           {errors.password && (
             <p className="text-[11px] text-rose-600 mt-1">{errors.password.message}</p>
