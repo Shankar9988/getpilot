@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ExternalLink, Plus } from 'lucide-react';
+import { ExternalLink, Pencil, Plus } from 'lucide-react';
 import { blogsApi } from '@/lib/api/blogs';
 import type { Blog } from '@/types/api';
 
@@ -71,9 +71,14 @@ export default function AdminBlogPage() {
                   <td className="p-4 text-slate-700">{article.category?.name || '—'}</td>
                   <td className="whitespace-nowrap p-4 text-slate-600">{publishedDate(article)}</td>
                   <td className="p-4">
+                    <div className="flex flex-wrap items-center gap-3">
+                    <Link href={`/admin/blog/new/?edit=${encodeURIComponent(article.slug)}`} className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-blue-800 hover:underline">
+                      Edit draft <Pencil size={14} aria-hidden="true" />
+                    </Link>
                     <Link href={`/blog/${encodeURIComponent(article.slug)}/`} className="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-blue-800 hover:underline" aria-label={`View ${article.title}`}>
                       View post <ExternalLink size={14} aria-hidden="true" />
                     </Link>
+                    </div>
                   </td>
                 </tr>
               ))}

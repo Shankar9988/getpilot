@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowLeft, Bold, Eye, Heading2, ImagePlus, Italic, List, ListOrdered, Quote, Send } from 'lucide-react';
 import ArticleBody from '@/components/blog/ArticleBody';
 import { adminApi } from '@/lib/api/admin';
@@ -17,7 +17,20 @@ const panel = 'rounded-xl border border-slate-200 bg-white';
 const field = 'w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-purple-600 focus:outline-none';
 const secondary = 'inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50';
 
+function ArticleEditorRoute() {
+  const slug = useSearchParams().get('edit') || '';
+  return <ArticleEditor key={slug} slug={slug} />;
+}
+
 export default function NewArticlePage() {
+  return (
+    <Suspense fallback={<p role="status">Loading editor…</p>}>
+      <ArticleEditorRoute />
+    </Suspense>
+  );
+}
+
+function ArticleEditor({ slug }: { slug: string }) {
   const { user } = useAuth();
   const { success, error } = useToast();
   const router = useRouter();
@@ -30,7 +43,8 @@ export default function NewArticlePage() {
   const [uploading, setUploading] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [saved, setSaved] = useState(false);
-  const draftKey = `shreeji-blog-draft:${user?.id ?? ''}`;
+  const [articleStatus, setArticleStatus] = useState(slug ? 'loading' : 'ready');
+  const draftKey = `shreeji-blog-draft:${user?.id ?? ''}${slug ? `:${slug}` : ''}`;
   const wordCount = draft.content.trim().split(/\s+/).filter(Boolean).length;
 
   useEffect(() => {
@@ -45,17 +59,42 @@ export default function NewArticlePage() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem(draftKey);
-      if (!stored) return;
-      const value = JSON.parse(stored);
+      const value = stored ? JSON.parse(stored) : null;
       const fields = Object.keys(emptyArticle) as (keyof typeof emptyArticle)[];
       if (value && fields.every((name) => typeof value[name] === 'string')) {
         setDraft(Object.fromEntries(fields.map((name) => [name, value[name]])) as typeof emptyArticle);
         setSaved(true);
+        setArticleStatus('ready');
+        return;
       }
     } catch {
       // Storage can be unavailable in private browsing.
     }
-  }, [draftKey]);
+    if (!slug) return;
+
+    let active = true;
+    blogsApi.getBySlug(encodeURIComponent(slug))
+      .then(({ data }) => {
+        if (!active) return;
+        const article = data?.blog;
+        if (!article) {
+          setArticleStatus('error');
+          return;
+        }
+        setDraft({
+          title: article.title,
+          content: article.content || '',
+          excerpt: article.excerpt || '',
+          category: article.category ? String(article.category.id) : '',
+          image: article.featured_image || '',
+          seoTitle: article.seo_title || '',
+          seoDescription: article.seo_description || '',
+        });
+        setArticleStatus('ready');
+      })
+      .catch(() => { if (active) setArticleStatus('error'); });
+    return () => { active = false; };
+  }, [draftKey, slug]);
 
   function update(name: keyof typeof emptyArticle, value: string) {
     setDraft((previous) => ({ ...previous, [name]: value }));
@@ -118,6 +157,10 @@ export default function NewArticlePage() {
   async function publish(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (publishing || uploading) return;
+    if (slug) {
+      saveDraft();
+      return;
+    }
     if (!draft.title.trim() || !draft.content.trim() || !draft.excerpt.trim() || !categories.some(({ id }) => String(id) === draft.category)) {
       error('Enter a title, article, excerpt and category.');
       return;
@@ -151,9 +194,11 @@ export default function NewArticlePage() {
       <Link href="/admin/blog/" className="inline-flex items-center gap-2 text-sm font-semibold text-purple-800 hover:underline">
         <ArrowLeft size={16} aria-hidden="true" /> All articles
       </Link>
-      <h1 className="text-3xl font-black tracking-tight text-slate-950">New Article</h1>
+      <h1 className="text-3xl font-black tracking-tight text-slate-950">{slug ? 'Edit Article Draft' : 'New Article'}</h1>
 
-      <form onSubmit={publish} className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_17rem]">
+      {articleStatus === 'loading' && <p role="status">Loading article…</p>}
+      {articleStatus === 'error' && <p role="alert">Could not load this article. Refresh to retry.</p>}
+      {articleStatus === 'ready' && <form onSubmit={publish} className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_17rem]">
         <div className="min-w-0 space-y-5">
           <label className="block">
             <span className="sr-only">Article title</span>
@@ -202,12 +247,12 @@ export default function NewArticlePage() {
 
         <aside className="space-y-4">
           <section className={`${panel} space-y-4 p-4`}>
-            <h2 className="font-bold text-slate-950">Publish</h2>
-            <p className="text-sm text-slate-600" role="status">{saved ? 'Draft saved in this browser.' : 'Publish when the article is ready.'}</p>
+            <h2 className="font-bold text-slate-950">{slug ? 'Draft' : 'Publish'}</h2>
+            <p className="text-sm text-slate-600" role="status">{saved ? 'Draft saved in this browser.' : slug ? 'Save your revision in this browser.' : 'Publish when the article is ready.'}</p>
             <button type="button" disabled={publishing || uploading} onClick={saveDraft} className={secondary}>Save Draft</button>
-            <button type="submit" disabled={publishing || uploading || loadingCategories || categories.length === 0} className="flex w-full items-center justify-center gap-2 rounded-lg bg-purple-700 px-3 py-2.5 text-sm font-bold text-white hover:bg-purple-800 disabled:opacity-50">
+            {!slug && <button type="submit" disabled={publishing || uploading || loadingCategories || categories.length === 0} className="flex w-full items-center justify-center gap-2 rounded-lg bg-purple-700 px-3 py-2.5 text-sm font-bold text-white hover:bg-purple-800 disabled:opacity-50">
               <Send size={16} aria-hidden="true" /> {publishing ? 'Publishing…' : 'Publish Article'}
-            </button>
+            </button>}
           </section>
           <section className={`${panel} space-y-3 p-4`}>
             <label htmlFor="article-category" className="block font-bold text-slate-950">Category</label>
@@ -229,7 +274,7 @@ export default function NewArticlePage() {
             <label className="block space-y-1 text-sm">Image URL<input type="url" value={draft.image} disabled={uploading} onChange={(event) => update('image', event.target.value)} className={field} /></label>
           </section>
         </aside>
-      </form>
+      </form>}
     </div>
   );
 }
