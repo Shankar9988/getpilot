@@ -8,6 +8,7 @@ import type { Blog, BlogCategory } from '@/types/api';
 interface BlogListClientProps {
   initialBlogs: Blog[];
   categories: BlogCategory[];
+  initialCategory?: string;
 }
 
 const fallbackImage = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80';
@@ -43,9 +44,9 @@ function FeatureCard({ article, primary = false }: { article: Blog; primary?: bo
   );
 }
 
-export default function BlogListClient({ initialBlogs, categories }: BlogListClientProps) {
+export default function BlogListClient({ initialBlogs, categories, initialCategory = '' }: BlogListClientProps) {
   const [legacyBlogs, setLegacyBlogs] = useState<Blog[]>([]);
-  const [category, setCategory] = useState('');
+  const [category, setCategory] = useState(initialCategory);
   const [search, setSearch] = useState('');
 
   useEffect(() => {

@@ -59,7 +59,8 @@ const DEFAULT_CATEGORIES: BlogCategory[] = [
   { id: 3, name: 'Buying Guides', slug: 'buying-guides' },
 ];
 
-export default async function BlogIndexPage() {
+export default async function BlogIndexPage({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
+  const { category } = await searchParams;
   const [blogsRes, catRes] = await Promise.all([
     blogsApi.getAll({ page: 1 }).catch(() => ({ data: [] })),
     blogsApi.getCategories().catch(() => ({ data: [] })),
@@ -74,7 +75,7 @@ export default async function BlogIndexPage() {
       <Breadcrumbs items={[{ label: 'Blog & Market Insights' }]} />
 
       {/* Client List & Filters */}
-      <BlogListClient initialBlogs={blogs} categories={categories} />
+      <BlogListClient initialBlogs={blogs} categories={categories} initialCategory={typeof category === 'string' && categories.some((item) => item.slug === category) ? category : ''} key={typeof category === 'string' ? category : 'all'} />
     </div>
   );
 }
