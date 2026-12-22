@@ -1,155 +1,86 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
-import { Mail, Phone, MapPin, Send, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { useToast } from '@/context/ToastContext';
+
+const emails = ['contact@shreejiplot.in', 'suppor@shreejiplot.in'];
+const mobile = '+91-9462732714';
+const address = 'Vatsal Tower, The Elysian, Jyotibha Rao College Circle, Sunder Singh Bhandari Nagar, Ganesh Nagar, Ramnagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302019';
+const input = 'w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-blue-700 focus:outline-none';
+const panel = 'rounded-2xl border border-slate-200 bg-white p-6';
 
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const { success } = useToast();
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      success('Thank you for contacting us! Our support team will get back to you within 4 hours.');
-    }, 600);
-  };
-
-  const offices = [
-    { city: 'Mumbai HQ', address: 'Level 18, One World Center, Lower Parel, Mumbai, Maharashtra 400013', phone: '+91 (22) 6789 0123' },
-    { city: 'Bengaluru Tech Desk', address: 'Prestige Trade Tower, Palace Road, High Grounds, Bengaluru, Karnataka 560001', phone: '+91 (80) 4567 8901' },
-    { city: 'Jaipur Regional Office', address: 'Ashok Marg, C-Scheme, Jaipur, Rajasthan 302001', phone: '+91 (141) 2345 678' },
-  ];
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === 'sending') return;
+    const form = event.currentTarget;
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/contact-messages/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.message || 'Could not send your message.');
+      }
+      form.reset();
+      setStatus('sent');
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Could not send your message.');
+      setStatus('error');
+    }
+  }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ label: 'Contact Us' }]} />
-
-      <div className="text-center max-w-2xl mx-auto space-y-2">
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-          Get in Touch with Shreeji Plot
-        </h1>
-        <p className="text-xs sm:text-sm text-slate-500">
-          Have questions about a verified listing, property audit, or listing your exclusive mandates? We&apos;re here to assist.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Contact Form */}
-        <div className="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/80 shadow-xs space-y-6">
-          <div className="space-y-1">
-            <h2 className="text-lg font-bold text-slate-900">Send an Official Message</h2>
-            <p className="text-xs text-slate-500">Direct response from our dedicated relationship managers.</p>
-          </div>
-
-          {submitted ? (
-            <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
-              <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-              <h3 className="text-base font-bold text-emerald-950">Message Delivered</h3>
-              <p className="text-xs text-emerald-800 max-w-sm mx-auto leading-relaxed">
-                Thank you for reaching out. A representative from our team will connect with you via email or phone shortly.
-              </p>
+      <h1 className="text-3xl font-black text-slate-950 sm:text-4xl">Contact Shreeji Plot</h1>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <section className={`${panel} space-y-5`}>
+          <h2 className="text-xl font-bold text-slate-950">Send an Official Message</h2>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block space-y-1 text-sm font-semibold">Your Name<input name="name" autoComplete="name" required maxLength={120} className={input} /></label>
+              <label className="block space-y-1 text-sm font-semibold">Email Address<input name="email" type="email" autoComplete="email" required maxLength={254} className={input} /></label>
+              <label className="block space-y-1 text-sm font-semibold">Phone Number<input name="phone" type="tel" autoComplete="tel" minLength={7} maxLength={24} required className={input} /></label>
+              <label className="block space-y-1 text-sm font-semibold">Subject
+                <select name="subject" className={input}>
+                  <option>General Support</option><option>Property Verification Inquiry</option><option>Listing Assistance</option><option>RERA Partnership</option>
+                </select>
+              </label>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Ananya Patel"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none focus:border-emerald-500"
-                  />
-                </div>
+            <label className="block space-y-1 text-sm font-semibold">Your Message<textarea name="message" required rows={5} maxLength={4000} className={input} /></label>
+            {status === 'sent' && <p role="status" className="text-sm font-semibold text-emerald-700">Your message was sent to the Shreeji Plot admin team.</p>}
+            {status === 'error' && <p role="alert" className="text-sm text-rose-700">{error}</p>}
+            <button type="submit" disabled={status === 'sending'} className="rounded-xl bg-[#123776] px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-900 disabled:opacity-50">
+              {status === 'sending' ? 'Sending…' : 'Send Message'}
+            </button>
+          </form>
+        </section>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="ananya@example.com"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none focus:border-emerald-500"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+91 98765 43210"
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none focus:border-emerald-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Subject</label>
-                  <select className="w-full p-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-900 outline-none bg-white">
-                    <option>Property Verification Inquiry</option>
-                    <option>Listing Assistance</option>
-                    <option>RERA Partnership</option>
-                    <option>General Support</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Your Message *</label>
-                <textarea
-                  rows={4}
-                  required
-                  placeholder="How can we assist your property discovery journey?"
-                  className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none focus:border-emerald-500 resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full sm:w-auto px-8 py-3 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-xs font-bold shadow-md transition-colors disabled:opacity-50"
-              >
-                {loading ? 'Sending Message...' : 'Send Message'}
-              </button>
-            </form>
-          )}
-        </div>
-
-        {/* Office Locations */}
-        <div className="space-y-4">
-          <div className="bg-slate-900 text-white rounded-3xl p-6 shadow-xl space-y-4">
-            <h3 className="text-base font-bold">Direct Channels</h3>
-            <div className="space-y-3 text-xs text-slate-300">
-              <div className="flex items-center gap-3">
-                <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
-                <a href="mailto:support@estatify.com" className="hover:text-white">support@estatify.com</a>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>+91 1800 200 4455 (Toll Free)</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-xs space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Regional Offices</h3>
-            <div className="space-y-4 text-xs">
-              {offices.map((off, i) => (
-                <div key={i} className="space-y-1 pb-3 border-b border-slate-100 last:border-0 last:pb-0">
-                  <div className="font-bold text-slate-900">{off.city}</div>
-                  <p className="text-slate-500">{off.address}</p>
-                  <p className="text-emerald-700 font-semibold">{off.phone}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="space-y-5">
+          <section className="space-y-4 rounded-2xl bg-[#102653] p-6 text-white">
+            <h2 className="text-lg font-bold">Direct Contact</h2>
+            {emails.map((email) => (
+              <a key={email} href={`mailto:${email}`} className="flex items-center gap-2 text-sm hover:underline">
+                <Mail className="size-4 shrink-0 text-amber-300" aria-hidden="true" /> {email}
+              </a>
+            ))}
+            <a href="tel:+919462732714" className="flex items-center gap-2 text-sm hover:underline">
+              <Phone className="size-4 shrink-0 text-amber-300" aria-hidden="true" /> {mobile}
+            </a>
+          </section>
+          <section className={`${panel} space-y-3`}>
+            <h2 className="flex items-center gap-2 text-lg font-bold text-slate-950"><MapPin className="size-5 text-blue-800" aria-hidden="true" /> Jaipur Office</h2>
+            <address className="text-sm not-italic leading-6 text-slate-700">{address}</address>
+          </section>
         </div>
       </div>
     </div>

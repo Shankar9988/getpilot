@@ -79,3 +79,5 @@ Deploy with a Next.js server so newly published listings and articles resolve at
 3. Set Environment Variable:
    - `NEXT_PUBLIC_API_URL`: `https://YOUR-LARAVEL-API-DOMAIN/api/v1`
 4. Click **Deploy**.
+
+Contact form messages are stored server-side. On production hosting, set `CONTACT_MESSAGES_DIR` to a private persistent directory outside the deployment checkout so messages survive redeployments. The default is `.contact-messages` in the working directory.

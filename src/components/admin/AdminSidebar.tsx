@@ -10,10 +10,8 @@ import {
   Users,
   MessageSquare,
   FileText,
-  Settings,
   ArrowLeft,
   ShieldAlert,
-  Sliders,
   Images,
   Crown
 } from 'lucide-react';
@@ -30,6 +28,7 @@ export default function AdminSidebar() {
     { label: 'Property Approvals', href: '/admin/properties', icon: Building },
     { label: 'Verification Queue', href: '/admin/property-verification', icon: ShieldCheck },
     { label: 'User Directory', href: '/admin/users', icon: Users },
+    { label: 'Contact Messages', href: '/admin/contact-messages', icon: MessageSquare },
     { label: 'Inquiries Audit', href: '/admin/inquiries', icon: MessageSquare },
     { label: 'Blog & Articles CMS', href: '/admin/blog', icon: FileText },
   ];
