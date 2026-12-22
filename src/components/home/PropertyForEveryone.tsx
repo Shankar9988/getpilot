@@ -61,7 +61,7 @@ export default function PropertyForEveryone() {
         <div className="relative h-48 rounded-2xl overflow-hidden shadow-md border border-purple-200/60 bg-gradient-to-br from-[#f3e8ff] via-[#fae8ff] to-[#fce7f3] p-5 flex items-center justify-between transition-all hover:shadow-2xl">
           <div className="space-y-2 max-w-[60%] z-10">
             <p className="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
-              Share your <span className="font-extrabold text-[#9333ea]">#GetPlotLifeBadlo</span> story and <span className="font-black">WIN</span> vouchers worth <span className="font-black text-slate-900">₹5000</span>
+              Share your <span className="font-extrabold text-[#9333ea]">#ShreejiPlotLifeBadlo</span> story and <span className="font-black">WIN</span> vouchers worth <span className="font-black text-slate-900">₹5000</span>
             </p>
             <Link
               href="/contact"
