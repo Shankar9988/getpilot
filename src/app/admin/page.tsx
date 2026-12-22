@@ -42,10 +42,10 @@ export default function AdminDashboardPage() {
     { label: 'Registered Users & Agents', value: formatCount(stats?.total_users), detail: stats?.total_agents == null ? '' : `${formatCount(stats.total_agents)} agents included`, icon: Users, href: '/admin/users/' },
     { label: 'Total Listings', value: formatCount(stats?.total_properties), detail: `${formatCount(stats?.published_properties)} active · ${formatCount(stats?.pending_properties)} pending`, icon: Building, href: '/admin/properties/' },
     { label: 'Verified Properties', value: formatCount(stats?.verified_properties), icon: ShieldCheck, href: '/admin/property-verification/' },
-    { label: 'Active Prime Members', value: formatCount(stats?.active_prime_members), detail: stats?.active_prime_members == null ? 'Backend total unavailable' : '', icon: Crown, href: '/admin/prime-memberships/' },
+    { label: 'Active Prime Members', value: stats?.active_prime_members == null ? '00' : formatCount(stats.active_prime_members), detail: stats?.active_prime_members == null ? 'Backend total unavailable' : '', icon: Crown, href: '/admin/prime-memberships/' },
     { label: 'Total Buyer Inquiries', value: formatCount(stats?.total_inquiries), icon: MessageSquare, href: '/admin/inquiries/' },
     { label: 'Total Blog Articles', value: formatCount(stats?.total_blogs), icon: FileText, href: '/admin/blog/' },
-    { label: 'Total Prime Payments', value: Number.isFinite(paymentTotal) ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(Number(paymentTotal)) : '—', detail: paymentTotal == null ? 'Payment total unavailable' : '', icon: IndianRupee, href: '/admin/prime-memberships/' },
+    { label: 'Total Prime Payments', value: Number.isFinite(paymentTotal) ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(Number(paymentTotal)) : '00', detail: paymentTotal == null ? 'Payment total unavailable' : '', icon: IndianRupee, href: '/admin/prime-memberships/' },
   ];
 
   return (
