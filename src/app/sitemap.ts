@@ -5,7 +5,7 @@ import { blogsApi } from '@/lib/api/blogs';
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://getplot.in';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://shreejiplot.in';
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${siteUrl}`, lastModified: new Date(), changeFrequency: 'daily', priority: 1.0 },

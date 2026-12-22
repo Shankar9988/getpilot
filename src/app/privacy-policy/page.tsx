@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Estatify',
-  description: 'How Estatify collects, protects, and handles your personal and property data.',
+  title: 'Privacy Policy | Shreeji Plot',
+  description: 'How Shreeji Plot collects, protects, and handles your personal and property data.',
 };
 
 export default function PrivacyPolicyPage() {

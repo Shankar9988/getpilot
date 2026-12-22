@@ -15,12 +15,12 @@ const openSans = Open_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'GetPlot.in | Real Estate & Property Marketplace India',
+  title: 'Shreeji Plot | Real Estate & Property Marketplace India',
   description:
-    'Buy, Sell, and Rent 100% verified residential flats, luxury villas, builder floors, plots, and commercial properties on GetPlot.in across Jaipur, Mumbai, Delhi NCR, Bengaluru, Pune, and Hyderabad.',
+    'Buy, Sell, and Rent 100% verified residential flats, luxury villas, builder floors, plots, and commercial properties on Shreeji Plot across Jaipur, Mumbai, Delhi NCR, Bengaluru, Pune, and Hyderabad.',
   keywords: [
-    'GetPlot',
-    'GetPlot.in',
+    'Shreeji Plot',
+    'Shreeji Plot',
     'real estate india',
     'buy flat jaipur',
     'luxury apartments mumbai',
@@ -29,28 +29,20 @@ export const metadata: Metadata = {
     'verified property listings',
     'rera approved homes',
   ],
-  authors: [{ name: 'GetPlot.in Real Estate' }],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://getplot.in'),
+  authors: [{ name: 'Shreeji Plot Real Estate' }],
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://shreejiplot.in'),
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: 'https://getplot.in',
-    title: 'GetPlot.in | Real Estate & Property Marketplace',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://shreejiplot.in',
+    title: 'Shreeji Plot | Real Estate & Property Marketplace',
     description:
-      'Buy, Sell, and Rent 100% verified residential flats, luxury villas, builder floors, plots, and commercial properties on GetPlot.in',
-    siteName: 'GetPlot.in',
-    images: [
-      {
-        url: 'https://getplot.in/getplot_logo.png',
-        width: 1200,
-        height: 630,
-        alt: 'GetPlot.in Real Estate',
-      },
-    ],
+      'Buy, Sell, and Rent 100% verified residential flats, luxury villas, builder floors, plots, and commercial properties on Shreeji Plot',
+    siteName: 'Shreeji Plot',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Estatify | Verified Real Estate Marketplace',
+    card: 'summary',
+    title: 'Shreeji Plot | Verified Real Estate Marketplace',
     description: 'Discover genuine verified residential & commercial properties across India.',
   },
   robots: {
@@ -67,9 +59,8 @@ export default function RootLayout({
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'RealEstateAgent',
-    name: 'Estatify',
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-    logo: 'http://localhost:3000/logo.png',
+    name: 'Shreeji Plot',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://shreejiplot.in',
     description: 'Premier verified real-estate marketplace for residential and commercial properties in India.',
     address: {
       '@type': 'PostalAddress',

@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy | Estatify',
-  description: 'Information regarding the use of cookies and session tokens on Estatify.',
+  title: 'Cookie Policy | Shreeji Plot',
+  description: 'Information regarding the use of cookies and session tokens on Shreeji Plot.',
 };
 
 export default function CookiePolicyPage() {
@@ -26,7 +26,7 @@ export default function CookiePolicyPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-base font-bold text-slate-900">How Estatify Uses Storage</h2>
+          <h2 className="text-base font-bold text-slate-900">How Shreeji Plot Uses Storage</h2>
           <p>
             We use strictly necessary authentication tokens and basic performance analytics to ensure fast load times and reliable discovery across devices.
           </p>

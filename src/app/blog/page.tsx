@@ -6,7 +6,7 @@ import BlogListClient from '@/components/blog/BlogListClient';
 import { Blog, BlogCategory } from '@/types/api';
 
 export const metadata: Metadata = {
-  title: 'Real Estate Articles, Market Guides & RERA Trends | GetPlot Blog',
+  title: 'Real Estate Articles, Market Guides & RERA Trends | Shreeji Plot Blog',
   description:
     'Read expert articles on buying luxury residences, understanding RERA legal compliances, rental yields analysis, and Indian real-estate trends.',
 };
@@ -20,7 +20,7 @@ const DEFAULT_BLOGS: Blog[] = [
     content: 'Real estate investment in Tier 1 and Tier 2 cities in India is undergoing a massive transformation. High infrastructural developments, metro corridor expansions, and IT park hubs are driving rental yields up to 12% annually.\n\nKey Micro-Markets to Watch:\n1. Jaipur Jagatpura & Ajmer Road Corridor\n2. Pune Hinjewadi & Kharadi Extension\n3. Bengaluru Sarjapur Road\n4. Hyderabad Gachibowli Extension\n\nInvesting in pre-launch or RERA-registered housing projects in these corridors ensures high liquidity and capital growth.',
     featured_image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
     read_time: '6 min read',
-    author_name: 'GetPlot Research Desk',
+    author_name: 'Shreeji Plot Research Desk',
     published_at: '2026-01-15T10:00:00.000Z',
     created_at: '2026-01-15T10:00:00.000Z',
     category: { id: 1, name: 'Market Trends', slug: 'market-trends' },

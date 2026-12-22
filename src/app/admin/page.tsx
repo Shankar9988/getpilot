@@ -58,7 +58,7 @@ export default function AdminDashboardPage() {
               <span>Superadmin Control Desk</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
-              GetPlot Platform Overview & Audit Command Center
+              Shreeji Plot Platform Overview & Audit Command Center
             </h1>
             <p className="text-xs sm:text-sm text-purple-200/90 leading-relaxed font-medium">
               Manage property verification queues, review seller title deeds, monitor agent subscriptions, and customize website hero sliders.
@@ -191,7 +191,7 @@ export default function AdminDashboardPage() {
               </div>
               <h3 className="text-lg font-black text-white">4-Step Verification Desk</h3>
               <p className="text-xs text-purple-200/80 leading-relaxed font-medium">
-                Verify title deeds, owner identity, physical site photos, and floor plans to issue the official <strong>Estatify Verified Listing</strong> badge.
+                Verify title deeds, owner identity, physical site photos, and floor plans to issue the official <strong>Shreeji Plot Verified Listing</strong> badge.
               </p>
             </div>
 

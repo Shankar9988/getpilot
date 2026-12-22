@@ -14,11 +14,11 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
   const { slug } = await params;
   try {
     const res = await blogsApi.getBySlug(slug);
-    if (!res.data?.blog) return { title: 'Real Estate Article | GetPlot' };
+    if (!res.data?.blog) return { title: 'Real Estate Article | Shreeji Plot' };
 
     const b = res.data.blog;
     return {
-      title: `${b.seo_title || b.title} | GetPlot Blog`,
+      title: `${b.seo_title || b.title} | Shreeji Plot Blog`,
       description: b.seo_description || b.excerpt,
       openGraph: {
         title: b.title,
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
       },
     };
   } catch {
-    return { title: 'Article | GetPlot' };
+    return { title: 'Article | Shreeji Plot' };
   }
 }
 
@@ -85,7 +85,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-500 pt-2 font-medium">
           <span className="font-extrabold text-slate-900 flex items-center gap-1">
             <User className="w-3.5 h-3.5 text-[#9333ea]" />
-            <span>{blog.author_name || 'GetPlot Editorial Desk'}</span>
+            <span>{blog.author_name || 'Shreeji Plot Editorial Desk'}</span>
           </span>
           <span>•</span>
           <div className="flex items-center gap-1 text-purple-700 font-semibold">
@@ -138,11 +138,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         <div className="space-y-1">
           <div className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-1">
             <Crown className="w-3.5 h-3.5 fill-amber-400" />
-            <span>Verified GetPlot Author</span>
+            <span>Verified Shreeji Plot Author</span>
           </div>
-          <h3 className="text-base font-black text-white">{blog.author_name || 'GetPlot Editorial Desk'}</h3>
+          <h3 className="text-base font-black text-white">{blog.author_name || 'Shreeji Plot Editorial Desk'}</h3>
           <p className="text-xs text-purple-200/80 leading-relaxed font-medium">
-            Senior Real Estate Analyst and Verified Compliance Specialist at GetPlot India Realty.
+            Senior Real Estate Analyst and Verified Compliance Specialist at Shreeji Plot India Realty.
           </p>
         </div>
       </div>

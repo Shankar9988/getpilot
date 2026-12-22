@@ -112,7 +112,7 @@ export default function BlogListClient({ initialBlogs, categories }: BlogListCli
                 </div>
 
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
-                  <span className="font-bold text-slate-800">{b.author_name || 'Estatify Desk'}</span>
+                  <span className="font-bold text-slate-800">{b.author_name || 'Shreeji Plot Desk'}</span>
                   <div className="flex items-center gap-1.5 text-purple-700 font-semibold">
                     <Clock className="w-3.5 h-3.5" />
                     <span>{b.read_time || '5 min read'}</span>

@@ -12,16 +12,16 @@ export default function Footer() {
       {/* Top Main Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Left Column: About GetPlot */}
+          {/* Left Column: About Shreeji Plot */}
           <div className="lg:col-span-6 space-y-4">
             <h3 className="text-sm font-black text-slate-900 tracking-tight">
-              About GetPlot
+              About Shreeji Plot
             </h3>
             <p className="text-slate-600 leading-relaxed font-normal">
-              As the largest platform connecting property buyers and sellers, GetPlot boasts over 2 crore monthly visitors and 15 lakh active property listings. With extensive real estate experience, GetPlot has evolved into a comprehensive service provider, offering verified residential homes, plots, commercial workspaces, home loans, interiors, and expert advice.
+              As the largest platform connecting property buyers and sellers, Shreeji Plot boasts over 2 crore monthly visitors and 15 lakh active property listings. With extensive real estate experience, Shreeji Plot has evolved into a comprehensive service provider, offering verified residential homes, plots, commercial workspaces, home loans, interiors, and expert advice.
             </p>
             <p className="text-slate-600 leading-relaxed font-normal">
-              GetPlot also offers extensive research-based knowledge and insight-driven platforms along with proprietary tools providing home buyers with price trends, forecasts, and locality reviews.{' '}
+              Shreeji Plot also offers extensive research-based knowledge and insight-driven platforms along with proprietary tools providing home buyers with price trends, forecasts, and locality reviews.{' '}
               {!expandedAbout && (
                 <button
                   type="button"
@@ -33,7 +33,7 @@ export default function Footer() {
               )}
               {expandedAbout && (
                 <span>
-                  {' '}GetPlot Realty Services is dedicated to transparent transactions, 100% verified legal registries, direct buyer-owner communication, and end-to-end assistance.
+                  {' '}Shreeji Plot Realty Services is dedicated to transparent transactions, 100% verified legal registries, direct buyer-owner communication, and end-to-end assistance.
                 </span>
               )}
             </p>
@@ -193,7 +193,7 @@ export default function Footer() {
       <div className="bg-[#e9e9e9] border-t border-slate-300/80 py-3 px-4 text-slate-500 text-[10px] leading-relaxed">
         <div className="max-w-7xl mx-auto">
           <p>
-            Disclaimer: GetPlot Realty Services Limited is only an intermediary offering its platform to advertise properties of Seller for a Customer/Buyer/User coming on its Website and is not and cannot be a party to or privy to or control in any manner any transactions between the Seller and the Customer/Buyer/User. All the offers and discounts on this Website have been extended by buyers/sellers...{' '}
+            Disclaimer: Shreeji Plot is only an intermediary offering its platform to advertise properties of Seller for a Customer/Buyer/User coming on its Website and is not and cannot be a party to or privy to or control in any manner any transactions between the Seller and the Customer/Buyer/User. All the offers and discounts on this Website have been extended by buyers/sellers...{' '}
             {!expandedDisclaimer && (
               <button
                 type="button"
@@ -205,7 +205,7 @@ export default function Footer() {
             )}
             {expandedDisclaimer && (
               <span>
-                {' '}GetPlot is not responsible for any delay, loss, or transaction disputes between buyers and sellers. All users are advised to independently verify registry titles.
+                {' '}Shreeji Plot is not responsible for any delay, loss, or transaction disputes between buyers and sellers. All users are advised to independently verify registry titles.
               </span>
             )}
           </p>
@@ -216,7 +216,7 @@ export default function Footer() {
       <div className="bg-[#222222] py-4 px-4 text-slate-400 text-[11px] text-center font-medium border-t border-slate-800">
         <div className="max-w-7xl mx-auto">
           <p>
-            All trademarks, logos and names are properties of their respective owners. All Rights Reserved. &copy; Copyright 2026 GetPlot Realty Services Limited.
+            All trademarks, logos and names are properties of their respective owners. All Rights Reserved. &copy; Copyright 2026 Shreeji Plot.
           </p>
         </div>
       </div>

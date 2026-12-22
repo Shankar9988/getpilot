@@ -62,7 +62,7 @@ export default function LoginForm({ redirect }: { redirect?: string }) {
           <Building2 className="w-6 h-6 text-white" />
         </div>
         <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-          Welcome to GetPlot
+          Welcome to Shreeji Plot
         </h1>
         <p className="text-xs text-slate-500 font-medium">
           {accountType === 'admin'

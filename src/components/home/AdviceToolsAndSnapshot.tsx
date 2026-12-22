@@ -157,7 +157,7 @@ export default function AdviceToolsAndSnapshot() {
             )}
             {expandedText && (
               <span>
-                {' '}Jaipur&apos;s real estate market offers high capital appreciation across prime localities including Vaishali Nagar, Ajmer Road, Jagatpura, and Mansarovar. GetPlot provides 100% verified legal registries and direct owner connections.
+                {' '}Jaipur&apos;s real estate market offers high capital appreciation across prime localities including Vaishali Nagar, Ajmer Road, Jagatpura, and Mansarovar. Shreeji Plot provides 100% verified legal registries and direct owner connections.
               </span>
             )}
           </p>
@@ -210,7 +210,7 @@ export default function AdviceToolsAndSnapshot() {
               Post your Property for <span className="font-serif italic font-normal text-[#9333ea]">Free</span>
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 font-semibold">
-              List it on GetPlot and get genuine high-intent buyers &amp; tenants
+              List it on Shreeji Plot and get genuine high-intent buyers &amp; tenants
             </p>
           </div>
 

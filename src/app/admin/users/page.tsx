@@ -327,7 +327,7 @@ export default function AdminUsersPage() {
               </div>
 
               <div className="p-3 rounded-2xl bg-purple-50 border border-purple-100 text-purple-900 leading-relaxed text-[11px]">
-                💡 Plan validity will be calculated for 365 days from start date. User will receive 👑 Crown Icon badge across GetPlot platform.
+                💡 Plan validity will be calculated for 365 days from start date. User will receive 👑 Crown Icon badge across Shreeji Plot platform.
               </div>
 
               <div className="pt-2 flex justify-end gap-3">

@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Estatify',
-  description: 'Terms and conditions governing the use of the Estatify real-estate platform.',
+  title: 'Terms of Service | Shreeji Plot',
+  description: 'Terms and conditions governing the use of the Shreeji Plot real-estate platform.',
 };
 
 export default function TermsPage() {
@@ -21,14 +21,14 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-slate-900">1. Acceptance of Terms</h2>
           <p>
-            By accessing or using the Estatify website, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
+            By accessing or using the Shreeji Plot website, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our services.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-base font-bold text-slate-900">2. Accuracy of Property Information</h2>
           <p>
-            While Estatify undertakes strict verification procedures for listings designated with a verified badge, property owners and listing agents remain legally accountable for ensuring all representations, prices, and title claims are authentic and compliant with state RERA laws.
+            While Shreeji Plot undertakes strict verification procedures for listings designated with a verified badge, property owners and listing agents remain legally accountable for ensuring all representations, prices, and title claims are authentic and compliant with state RERA laws.
           </p>
         </section>
 
@@ -42,7 +42,7 @@ export default function TermsPage() {
         <section className="space-y-2">
           <h2 className="text-base font-bold text-slate-900">4. Limitation of Liability</h2>
           <p>
-            Estatify operates as a technology discovery platform. Financial transactions, title conveyancing, and purchase agreements occur directly between buyers, sellers, and their respective legal counsels.
+            Shreeji Plot operates as a technology discovery platform. Financial transactions, title conveyancing, and purchase agreements occur directly between buyers, sellers, and their respective legal counsels.
           </p>
         </section>
       </div>

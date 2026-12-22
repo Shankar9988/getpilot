@@ -59,7 +59,7 @@ export default function VerificationSection({ property }: VerificationSectionPro
           <div>
             <div className="inline-flex items-center gap-2">
               <h3 className="text-lg font-black tracking-tight text-white">
-                Estatify Verified Listing
+                Shreeji Plot Verified Listing
               </h3>
               <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-400/30">
                 100% Genuine

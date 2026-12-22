@@ -44,7 +44,7 @@ export default function AdminSidebar() {
           </div>
           <div>
             <div className="text-xs font-black text-white tracking-tight uppercase">Admin Console</div>
-            <div className="text-[10px] text-purple-300 font-semibold">{user?.name || 'GetPlot Admin'}</div>
+            <div className="text-[10px] text-purple-300 font-semibold">{user?.name || 'Shreeji Plot Admin'}</div>
           </div>
         </div>
 

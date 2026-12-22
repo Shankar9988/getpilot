@@ -96,13 +96,12 @@ export default function Header() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           {/* LEFT: Logo + City Selector */}
           <div className="flex items-center gap-3 sm:gap-6">
-            {/* GetPlot Logo */}
+            {/* Shreeji Plot Logo */}
             <Link href="/" className="flex items-center gap-2 shrink-0 group">
-              <img
-                src="/getplot_logo.png"
-                alt="GetPlot"
-                className="h-8 sm:h-9 w-auto object-contain bg-white/95 px-2.5 py-1 rounded-xl shadow-xs transition-transform group-hover:scale-105"
-              />
+              <span className="flex items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 text-xs font-black text-slate-900 shadow-xs transition-transform group-hover:scale-105 sm:text-sm">
+                <Building2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                Shreeji Plot
+              </span>
             </Link>
 
             {/* City Selector Dropdown */}
@@ -144,14 +143,14 @@ export default function Header() {
 
           {/* RIGHT: Prime + Login + Post Property FREE */}
           <div className="hidden md:flex items-center gap-4 text-xs font-bold">
-            {/* GetPlot Prime */}
+            {/* Shreeji Plot Prime */}
             <div ref={primeRef} className="relative">
               <Link
                 href="/prime"
                 className="flex items-center gap-1.5 text-white hover:text-amber-300 transition-colors py-1 bg-amber-400/20 px-2.5 rounded-lg border border-amber-300/30"
               >
                 <Crown className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
-                <span>GetPlot Prime</span>
+                <span>Shreeji Plot Prime</span>
               </Link>
             </div>
 
@@ -166,7 +165,7 @@ export default function Header() {
                 <span className="flex items-center gap-1">
                   {user ? user.name.split(' ')[0] : 'Login'}
                   {(user?.is_prime || user?.prime_plan) && (
-                    <span title={`GetPlot Prime (${user.prime_plan || 'Active'})`}>
+                    <span title={`Shreeji Plot Prime (${user.prime_plan || 'Active'})`}>
                       <Crown className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
                     </span>
                   )}
@@ -234,7 +233,7 @@ export default function Header() {
                   ) : (
                     <>
                       <div className="p-3 bg-slate-50 rounded-xl mb-2 text-center">
-                        <span className="block text-xs font-extrabold text-slate-900 mb-2">Welcome to GetPlot</span>
+                        <span className="block text-xs font-extrabold text-slate-900 mb-2">Welcome to Shreeji Plot</span>
                         <Link
                           href="/login"
                           className="block w-full py-2 bg-[#d8232a] hover:bg-red-700 text-white font-bold rounded-xl text-xs shadow-sm transition-colors"
@@ -443,7 +442,7 @@ export default function Header() {
                   activeMenu === 'advice' ? 'text-[#d8232a] font-extrabold' : 'hover:text-[#d8232a]'
                 }`}
               >
-                <span>GetPlot Advice</span>
+                <span>Shreeji Plot Advice</span>
                 <span className="px-1 py-0.2 rounded bg-amber-400 text-slate-950 text-[9px] font-black uppercase">
                   NEW
                 </span>

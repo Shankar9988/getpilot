@@ -162,7 +162,7 @@ export default function PreferredAgentsSlider() {
       <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
         <div>
           <h2 className="text-xl sm:text-3xl font-black text-slate-800 tracking-tight">
-            <span className="border-b-4 border-teal-500 pb-1 inline-block">GetPlot</span> Preferred Agents in Jaipur
+            <span className="border-b-4 border-teal-500 pb-1 inline-block">Shreeji Plot</span> Preferred Agents in Jaipur
           </h2>
           <p className="text-xs text-slate-500 font-semibold mt-1 hidden sm:block">
             Top 10 verified RERA real estate consultants with proven track record
@@ -210,7 +210,7 @@ export default function PreferredAgentsSlider() {
                   />
                   <div className="min-w-0">
                     <span className="text-[10px] font-extrabold uppercase tracking-wider text-teal-800 block">
-                      GetPlot Preferred
+                      Shreeji Plot Preferred
                     </span>
                     <h3 className="text-sm font-black text-slate-900 truncate">
                       {agent.name}

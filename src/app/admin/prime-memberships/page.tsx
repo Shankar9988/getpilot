@@ -172,7 +172,7 @@ export default function AdminPrimeMembershipsPage() {
           <span>Prime Control Center</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-          GetPlot Prime Membership & Plans CMS
+          Shreeji Plot Prime Membership & Plans CMS
         </h1>
         <p className="text-xs sm:text-sm text-slate-300">
           Manage pricing plans, listing limits, user subscriptions, and membership cancellations.

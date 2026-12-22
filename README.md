@@ -1,6 +1,6 @@
-# Estatify — Verified Real Estate Marketplace (Frontend)
+# Shreeji Plot — Verified Real Estate Marketplace (Frontend)
 
-A modern, production-grade real estate discovery platform built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **Open Sans** typography. Designed to seamlessly connect with the Estatify Laravel REST API backend.
+A modern, production-grade real estate discovery platform built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **Open Sans** typography. Designed to seamlessly connect with the Shreeji Plot Laravel REST API backend.
 
 ---
 

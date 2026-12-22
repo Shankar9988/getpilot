@@ -72,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         localStorage.setItem('estatify_token', res.data.token);
         setToken(res.data.token);
         setUser(res.data.user);
-        success('Account created successfully! Welcome to Estatify.');
+        success('Account created successfully! Welcome to Shreeji Plot.');
         return true;
       }
       return false;

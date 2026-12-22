@@ -69,7 +69,7 @@ export default function RegisterPage() {
             <Building2 className="w-6 h-6 text-white" />
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-            Create Your <span className="text-[#9333ea]">GetPlot</span> Account
+            Create Your <span className="text-[#9333ea]">Shreeji Plot</span> Account
           </h1>
           <p className="text-xs text-slate-500 font-medium">
             Join thousands of verified home buyers, owners, and registered RERA advisors.

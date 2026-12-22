@@ -32,7 +32,7 @@ export default function ContactPage() {
 
       <div className="text-center max-w-2xl mx-auto space-y-2">
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
-          Get in Touch with Estatify
+          Get in Touch with Shreeji Plot
         </h1>
         <p className="text-xs sm:text-sm text-slate-500">
           Have questions about a verified listing, property audit, or listing your exclusive mandates? We&apos;re here to assist.

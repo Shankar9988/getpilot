@@ -4,9 +4,9 @@ import Breadcrumbs from '@/components/common/Breadcrumbs';
 import { Building2, ShieldCheck, Users, Award, Target, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Estatify | India&apos;s Verified Real Estate Marketplace',
+  title: 'About Shreeji Plot | India&apos;s Verified Real Estate Marketplace',
   description:
-    'Learn how Estatify is transforming property discovery across India with 100% verified listings, physical audits, and transparent RERA standards.',
+    'Learn how Shreeji Plot is transforming property discovery across India with 100% verified listings, physical audits, and transparent RERA standards.',
 };
 
 export default function AboutPage() {
@@ -46,7 +46,7 @@ export default function AboutPage() {
           Bringing Absolute Trust to Indian Real Estate
         </h1>
         <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Estatify was founded to eradicate the chaos, fake listings, and inflated numbers that have troubled the Indian real-estate ecosystem for decades.
+          Shreeji Plot was founded to eradicate the chaos, fake listings, and inflated numbers that have troubled the Indian real-estate ecosystem for decades.
         </p>
       </div>
 
@@ -66,14 +66,14 @@ export default function AboutPage() {
         })}
       </div>
 
-      {/* The Estatify Standard */}
+      {/* The Shreeji Plot Standard */}
       <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/80 shadow-xs space-y-6 max-w-4xl mx-auto">
         <h2 className="text-2xl font-black text-slate-900 tracking-tight">
-          The Estatify Verification Standard
+          The Shreeji Plot Verification Standard
         </h2>
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
           <p>
-            Unlike traditional listing portals where anyone can post unverified phone numbers and non-existent inventory, Estatify requires every listing to undergo strict verification.
+            Unlike traditional listing portals where anyone can post unverified phone numbers and non-existent inventory, Shreeji Plot requires every listing to undergo strict verification.
           </p>
           <p>
             Our dedicated ground team verifies street addresses, builder sanction approvals, encumbrance status, and physical construction milestones before assigning our verified badge.

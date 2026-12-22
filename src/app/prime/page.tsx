@@ -26,7 +26,7 @@ export default function PrimeMembershipPage() {
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 border border-purple-200 text-purple-900 text-xs font-black uppercase tracking-wider shadow-xs">
             <Crown className="w-4 h-4 text-amber-500 fill-amber-400" />
-            <span>GetPlot Prime Membership</span>
+            <span>Shreeji Plot Prime Membership</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
