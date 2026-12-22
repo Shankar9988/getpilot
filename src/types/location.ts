@@ -18,6 +18,7 @@ export interface City {
   image_url?: string;
   is_featured: boolean;
   state?: State;
+  state_id?: number;
   localities: Locality[];
   properties_count?: number;
 }

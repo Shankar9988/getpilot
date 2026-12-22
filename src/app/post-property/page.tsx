@@ -28,6 +28,23 @@ import {
 } from 'lucide-react';
 import PriceDisplay from '@/components/common/PriceDisplay';
 
+const indiaStates = [
+  ['AN', 'Andaman and Nicobar Islands'], ['AP', 'Andhra Pradesh'], ['AR', 'Arunachal Pradesh'],
+  ['AS', 'Assam'], ['BR', 'Bihar'], ['CH', 'Chandigarh'], ['CG', 'Chhattisgarh'],
+  ['DH', 'Dadra and Nagar Haveli and Daman and Diu'], ['DL', 'Delhi'], ['GA', 'Goa'],
+  ['GJ', 'Gujarat'], ['HR', 'Haryana'], ['HP', 'Himachal Pradesh'], ['JK', 'Jammu and Kashmir'],
+  ['JH', 'Jharkhand'], ['KA', 'Karnataka'], ['KL', 'Kerala'], ['LA', 'Ladakh'],
+  ['LD', 'Lakshadweep'], ['MP', 'Madhya Pradesh'], ['MH', 'Maharashtra'], ['MN', 'Manipur'],
+  ['ML', 'Meghalaya'], ['MZ', 'Mizoram'], ['NL', 'Nagaland'], ['OD', 'Odisha'],
+  ['PY', 'Puducherry'], ['PB', 'Punjab'], ['RJ', 'Rajasthan'], ['SK', 'Sikkim'],
+  ['TN', 'Tamil Nadu'], ['TS', 'Telangana'], ['TR', 'Tripura'], ['UP', 'Uttar Pradesh'],
+  ['UK', 'Uttarakhand'], ['WB', 'West Bengal'],
+] as const;
+
+function normalizeRegion(name: string) {
+  return name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z]/g, '');
+}
+
 export default function PostPropertyPage() {
   const router = useRouter();
   const { user } = useAuth();
@@ -43,6 +60,8 @@ export default function PostPropertyPage() {
 
   // Reference data
   const [states, setStates] = useState<State[]>([]);
+  const [selectedState, setSelectedState] = useState('');
+  const [locationStatus, setLocationStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [cities, setCities] = useState<City[]>([]);
   const [localities, setLocalities] = useState<Locality[]>([]);
   const [propertyTypes, setPropertyTypes] = useState<PropertyType[]>([]);
@@ -87,21 +106,21 @@ export default function PostPropertyPage() {
     gallery_images: [] as string[],
   });
 
+  const stateCities = formData.state_id
+    ? cities.filter((city) => (city.state?.id ?? city.state_id) === formData.state_id)
+    : [];
+
   const [customImageUrl, setCustomImageUrl] = useState('');
   const [showUrlInput, setShowUrlInput] = useState(false);
 
   useEffect(() => {
-    locationsApi.getStates().then((res) => {
-      if (res.data) {
-        setStates(res.data);
-      }
-    }).catch(() => {});
-
-    locationsApi.getCities().then((res) => {
-      if (res.data) {
-        setCities(res.data);
-      }
-    }).catch(() => {});
+    Promise.all([locationsApi.getStates(), locationsApi.getCities()])
+      .then(([stateResponse, cityResponse]) => {
+        setStates(stateResponse.data || []);
+        setCities(cityResponse.data || []);
+        setLocationStatus('ready');
+      })
+      .catch(() => setLocationStatus('error'));
 
     taxonomiesApi.getPropertyTypes().then((res) => {
       if (res.data) {
@@ -244,7 +263,7 @@ export default function PostPropertyPage() {
       error('Enter the property title, description, area and unit.');
       return false;
     }
-    if (step === 4 && (!formData.state_id || !formData.city_id || !formData.locality_id || !formData.address.trim() || !/^\d{6}$/.test(formData.pincode))) {
+    if (step === 4 && (!formData.state_id || !stateCities.some(({ id }) => id === formData.city_id) || !localities.some(({ id }) => id === formData.locality_id) || !formData.address.trim() || !/^\d{6}$/.test(formData.pincode))) {
       error('Select the location and enter the property address and six-digit pincode.');
       return false;
     }
@@ -613,26 +632,37 @@ export default function PostPropertyPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">State *</label>
+                <label htmlFor="listing-state" className="block text-xs font-bold text-slate-700 mb-1.5">State / Union Territory *</label>
                 <select
-                  value={formData.state_id}
+                  id="listing-state"
+                  value={selectedState}
+                  disabled={locationStatus === 'loading'}
                   onChange={(e) => {
+                    const code = e.target.value;
+                    const name = indiaStates.find(([value]) => value === code)?.[1];
+                    const state = states.find((item) =>
+                      item.code?.toUpperCase() === code ||
+                      (name && normalizeRegion(item.name) === normalizeRegion(name)) ||
+                      (code === 'DL' && normalizeRegion(item.name) === 'delhincr'),
+                    );
+                    setSelectedState(code);
                     setLocalities([]);
-                    setFormData((previous) => ({ ...previous, state_id: Number(e.target.value), city_id: 0, locality_id: 0 }));
+                    setFormData((previous) => ({ ...previous, state_id: state?.id || 0, city_id: 0, locality_id: 0 }));
                   }}
                   className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                 >
-                  <option value={0} disabled>Select state</option>
-                  {states.map((s) => (
-                    <option key={s.id} value={s.id}>{s.name}</option>
-                  ))}
+                  <option value="" disabled>Select state or union territory</option>
+                  {indiaStates.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
                 </select>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5">City *</label>
+                <label htmlFor="listing-city" className="block text-xs font-bold text-slate-700 mb-1.5">City *</label>
                 <select
+                  id="listing-city"
                   value={formData.city_id}
+                  disabled={!stateCities.length}
+                  aria-describedby="listing-city-status"
                   onChange={(e) => {
                     setLocalities([]);
                     setFormData((previous) => ({ ...previous, city_id: Number(e.target.value), locality_id: 0 }));
@@ -640,16 +670,22 @@ export default function PostPropertyPage() {
                   className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                 >
                   <option value={0} disabled>Select city</option>
-                  {cities.filter((city) => formData.state_id && (!city.state || city.state.id === formData.state_id)).map((c) => (
+                  {stateCities.map((c) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
                 </select>
+                <p id="listing-city-status" className="mt-1 text-xs text-slate-600">
+                  {locationStatus === 'error' ? 'Could not load locations. Refresh the page to retry.'
+                    : selectedState && !stateCities.length ? 'No cities are configured for this state yet.'
+                      : !selectedState ? 'Select a state first.' : ''}
+                </p>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">Locality / Sector *</label>
                 <select
                   value={formData.locality_id}
+                  disabled={!formData.city_id}
                   onChange={(e) => updateField('locality_id', Number(e.target.value))}
                   className="w-full p-3 rounded-xl border border-slate-200 text-sm text-slate-900 outline-none bg-white"
                 >
