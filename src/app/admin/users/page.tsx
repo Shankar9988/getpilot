@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { adminApi } from '@/lib/api/admin';
 import { User } from '@/types/user';
 import { useToast } from '@/context/ToastContext';
-import { Users, ShieldCheck, Search, CheckCircle2, Ban, Crown, Clock, Calendar, Plus, Edit2, Sparkles, X } from 'lucide-react';
+import { Users, Search, Crown, Clock, Calendar, Plus, Eye, X } from 'lucide-react';
 import Pagination from '@/components/common/Pagination';
 
 interface UserWithPlan extends User {
@@ -23,6 +23,9 @@ export default function AdminUsersPage() {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const { success, error } = useToast();
+  const detailsDialog = useRef<HTMLDialogElement>(null);
+  const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
+  const selectedUser = users.find(({ id }) => id === selectedUserId);
 
   // Modal state for Assign / Edit Plan
   const [selectedUserForPlan, setSelectedUserForPlan] = useState<UserWithPlan | null>(null);
@@ -228,7 +231,18 @@ export default function AdminUsersPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-2 self-end lg:self-center shrink-0">
+                <div className="flex flex-wrap items-center gap-2 self-end lg:self-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedUserId(u.id);
+                      detailsDialog.current?.showModal();
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-900 hover:bg-blue-100"
+                    aria-label={`View details for ${u.name}`}
+                  >
+                    <Eye size={14} aria-hidden="true" /> View Details
+                  </button>
                   <button
                     onClick={() => handleOpenPlanModal(u)}
                     className="px-3 py-2 rounded-xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white text-xs font-bold shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
@@ -265,6 +279,49 @@ export default function AdminUsersPage() {
           No users found.
         </div>
       )}
+
+      <dialog
+        ref={detailsDialog}
+        onClose={() => setSelectedUserId(null)}
+        aria-labelledby="user-details-title"
+        className="m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl backdrop:bg-slate-950/60"
+      >
+        <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-3">
+          <h2 id="user-details-title" className="text-xl font-black text-slate-950">User Details</h2>
+          <form method="dialog">
+            <button type="submit" aria-label="Close user details" className="rounded-lg p-2 text-slate-700 hover:bg-slate-100">
+              <X size={18} aria-hidden="true" />
+            </button>
+          </form>
+        </div>
+        {selectedUser && (
+          <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+            {[
+              ['Name', selectedUser.name],
+              ['Email', selectedUser.email],
+              ['Mobile', selectedUser.phone],
+              ['Account role', selectedUser.role],
+              ['Account status', selectedUser.status],
+              ['Company', selectedUser.company_name],
+              ['RERA license', selectedUser.license_number],
+              ['Registered on', selectedUser.created_at
+                ? new Date(selectedUser.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
+                : undefined],
+            ].map(([label, value]) => (
+              <div key={label} className="min-w-0 rounded-lg bg-slate-50 p-3">
+                <dt className="text-xs font-semibold text-slate-600">{label}</dt>
+                <dd className="mt-1 wrap-break-word text-sm font-bold text-slate-950">{value || '—'}</dd>
+              </div>
+            ))}
+            {selectedUser.bio && (
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-semibold text-slate-600">Bio</dt>
+                <dd className="mt-1 whitespace-pre-wrap wrap-break-word text-sm text-slate-900">{selectedUser.bio}</dd>
+              </div>
+            )}
+          </dl>
+        )}
+      </dialog>
 
       {/* ASSIGN / ADD PLAN POPUP MODAL */}
       {selectedUserForPlan && (
