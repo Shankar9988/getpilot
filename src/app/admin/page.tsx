@@ -6,7 +6,6 @@ import { adminApi } from '@/lib/api/admin';
 import {
   Building,
   ShieldCheck,
-  Clock,
   Users,
   MessageSquare,
   FileText,
@@ -14,34 +13,39 @@ import {
   ArrowRight,
   ExternalLink,
   Crown,
-  TrendingUp,
-  SlidersHorizontal,
-  CheckCircle2,
-  AlertCircle
+  IndianRupee,
 } from 'lucide-react';
 import PriceDisplay from '@/components/common/PriceDisplay';
 
 export default function AdminDashboardPage() {
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<Awaited<ReturnType<typeof adminApi.getDashboard>>['data'] | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
-    adminApi.getDashboard().then((res) => {
-      if (res.data) setData(res.data);
+    let active = true;
+    adminApi.getDashboard().then(({ data: dashboard }) => {
+      if (active) setData(dashboard || null);
+    }).catch(() => {
+      if (active) setLoadError(true);
     }).finally(() => {
-      setLoading(false);
+      if (active) setLoading(false);
     });
+    return () => { active = false; };
   }, []);
 
-  const stats = data?.stats || {};
-
+  const stats = data?.stats;
+  const recentProperties = data?.recent_properties || [];
+  const formatCount = (value?: number) => Number.isFinite(value) ? Number(value).toLocaleString('en-IN') : '—';
+  const paymentTotal = stats?.total_prime_payments;
   const statCards = [
-    { label: 'Total Listed Properties', value: stats.total_properties || 18, icon: Building, color: 'from-[#123776] to-[#102d68]', growth: '+14% this month' },
-    { label: 'Verified Properties', value: stats.verified_properties || 14, icon: ShieldCheck, color: 'from-emerald-500 to-teal-600', growth: '82% verified rate' },
-    { label: 'Pending Audits Queue', value: stats.pending_properties || 3, icon: Clock, color: 'from-amber-500 to-orange-600', growth: 'Action required' },
-    { label: 'Active Prime Members', value: 12, icon: Crown, color: 'from-amber-400 to-amber-600', growth: '👑 Gold Badge' },
-    { label: 'Registered Users & Agents', value: stats.total_users || 45, icon: Users, color: 'from-[#123776] to-[#2454a8]', growth: 'Active ecosystem' },
-    { label: 'Total Buyer Inquiries', value: stats.total_inquiries || 28, icon: MessageSquare, color: 'from-sky-500 to-purple-600', growth: 'High engagement' },
+    { label: 'Registered Users & Agents', value: formatCount(stats?.total_users), detail: stats?.total_agents == null ? '' : `${formatCount(stats.total_agents)} agents included`, icon: Users, href: '/admin/users/' },
+    { label: 'Total Listings', value: formatCount(stats?.total_properties), detail: `${formatCount(stats?.published_properties)} active · ${formatCount(stats?.pending_properties)} pending`, icon: Building, href: '/admin/properties/' },
+    { label: 'Verified Properties', value: formatCount(stats?.verified_properties), icon: ShieldCheck, href: '/admin/property-verification/' },
+    { label: 'Active Prime Members', value: formatCount(stats?.active_prime_members), detail: stats?.active_prime_members == null ? 'Backend total unavailable' : '', icon: Crown, href: '/admin/prime-memberships/' },
+    { label: 'Total Buyer Inquiries', value: formatCount(stats?.total_inquiries), icon: MessageSquare, href: '/admin/inquiries/' },
+    { label: 'Total Blog Articles', value: formatCount(stats?.total_blogs), icon: FileText, href: '/admin/blog/' },
+    { label: 'Total Prime Payments', value: Number.isFinite(paymentTotal) ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(Number(paymentTotal)) : '—', detail: paymentTotal == null ? 'Payment total unavailable' : '', icon: IndianRupee, href: '/admin/prime-memberships/' },
   ];
 
   return (
@@ -72,7 +76,7 @@ export default function AdminDashboardPage() {
               className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white text-xs font-extrabold shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <ShieldCheck className="w-4 h-4" />
-              <span>Property Audits ({stats.pending_properties || 3} Pending)</span>
+              <span>Property Audits ({formatCount(stats?.pending_properties)} Pending)</span>
             </Link>
 
             <Link
@@ -86,30 +90,20 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      {/* Modern KPI Stats Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-        {statCards.map((c, i) => {
-          const Icon = c.icon;
-          return (
-            <div
-              key={i}
-              className="p-5 rounded-3xl bg-white border border-slate-200/80 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all space-y-3 group"
-            >
-              <div className={`w-10 h-10 rounded-2xl bg-gradient-to-r ${c.color} text-white flex items-center justify-center font-bold shadow-md group-hover:scale-105 transition-transform`}>
-                <Icon className="w-5 h-5" />
-              </div>
-              <div className="space-y-0.5">
-                <div className="text-2xl font-black text-slate-900">{c.value}</div>
-                <div className="text-xs font-extrabold text-slate-800 leading-tight">{c.label}</div>
-                <div className="text-[10px] font-bold text-slate-400 pt-1 flex items-center gap-1">
-                  <TrendingUp className="w-3 h-3 text-purple-600" />
-                  <span>{c.growth}</span>
-                </div>
-              </div>
+      {loading && <p role="status" className="text-sm text-slate-600">Loading dashboard totals…</p>}
+      {loadError && <p role="alert" className="text-sm text-rose-700">Could not load dashboard totals. Refresh to retry.</p>}
+      <section aria-label="Dashboard totals" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {statCards.map(({ label, value, detail, href, icon: Icon }) => (
+          <Link key={label} href={href} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 hover:border-blue-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-blue-800">
+            <Icon className="size-9 rounded-lg bg-blue-50 p-2 text-blue-900" aria-hidden="true" />
+            <div>
+              <h2 className="text-sm font-semibold text-slate-700">{label}</h2>
+              <p className="mt-1 text-2xl font-black text-slate-950">{value}</p>
+              {detail && <p className="mt-1 text-xs text-slate-600">{detail}</p>}
             </div>
-          );
-        })}
-      </div>
+          </Link>
+        ))}
+      </section>
 
       {/* Main Admin Workstation Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -130,8 +124,8 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="space-y-3">
-            {(data?.recent_properties || []).length > 0 ? (
-              data.recent_properties.map((prop: any) => (
+            {recentProperties.length > 0 ? (
+              recentProperties.map((prop) => (
                 <div
                   key={prop.id}
                   className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50/70 hover:bg-slate-100/80 border border-slate-100 transition-colors"
@@ -198,10 +192,7 @@ export default function AdminDashboardPage() {
             <div className="p-3.5 rounded-2xl bg-purple-950/60 border border-purple-500/20 text-xs space-y-1.5">
               <div className="flex items-center justify-between font-bold text-amber-300">
                 <span>Pending Review Queue</span>
-                <span>{stats.pending_properties || 3} Properties</span>
-              </div>
-              <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
-                <div className="bg-gradient-to-r from-[#123776] to-[#102d68] h-full rounded-full w-[70%]" />
+                <span>{formatCount(stats?.pending_properties)} Properties</span>
               </div>
             </div>
 
@@ -226,7 +217,7 @@ export default function AdminDashboardPage() {
               </span>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
-              Create, edit, or adjust pricing plans (Free ₹0, Basic ₹199, Pro ₹499) and manage active subscriber accounts.
+              Review Prime plan settings and subscriber information.
             </p>
             <Link
               href="/admin/prime-memberships"
