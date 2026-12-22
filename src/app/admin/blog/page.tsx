@@ -1,12 +1,20 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { blogsApi } from '@/lib/api/blogs';
 import { adminApi } from '@/lib/api/admin';
 import { Blog, BlogCategory } from '@/types/api';
 import { useToast } from '@/context/ToastContext';
-import { FileText, Plus, CheckCircle2, ExternalLink } from 'lucide-react';
+import { Plus, ExternalLink } from 'lucide-react';
+
+const emptyArticle = {
+  title: '',
+  category_id: 0,
+  excerpt: '',
+  content: '',
+  featured_image: '',
+};
 
 export default function AdminBlogPage() {
   const [blogs, setBlogs] = useState<Blog[]>([]);
@@ -16,19 +24,9 @@ export default function AdminBlogPage() {
   const [submitting, setSubmitting] = useState(false);
   const { success, error } = useToast();
 
-  const [formData, setFormData] = useState({
-    title: '',
-    category_id: 1,
-    excerpt: '',
-    content: '',
-    featured_image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
-    read_time: '5 min read',
-    is_published: true,
-    seo_title: '',
-    seo_description: '',
-  });
+  const [formData, setFormData] = useState(emptyArticle);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const [blogRes, catRes] = await Promise.all([
@@ -38,68 +36,43 @@ export default function AdminBlogPage() {
       if (blogRes.data) setBlogs(blogRes.data);
       if (catRes.data) {
         setCategories(catRes.data);
-        if (catRes.data[0]) setFormData((prev) => ({ ...prev, category_id: catRes.data[0].id }));
       }
+    } catch {
+      error('Could not load blog posts or categories.');
     } finally {
       setLoading(false);
     }
-  };
+  }, [error]);
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    void fetchData();
+  }, [fetchData]);
 
   const handleCreateBlog = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
+    const { category_id, title, excerpt, content, featured_image } = formData;
+    if (!category_id || !title.trim() || !excerpt.trim() || !content.trim()) {
+      error('Enter a title, category, excerpt and article content.');
+      return;
+    }
+
     setSubmitting(true);
     try {
-      const slug = formData.title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
-
-      const selectedCat = categories.find((c) => c.id === Number(formData.category_id)) || {
-        id: 1,
-        name: 'Buying Guide',
-        slug: 'buying-guide',
-      };
-
-      const newBlogObj: Blog = {
-        id: Date.now(),
-        title: formData.title,
-        slug,
-        excerpt: formData.excerpt,
-        content: formData.content,
-        featured_image: formData.featured_image,
-        read_time: formData.read_time || '5 min read',
-        author_name: 'Superadmin Desk',
-        published_at: new Date().toISOString(),
-        created_at: new Date().toISOString(),
-        category: selectedCat,
-      };
-
-      // Save to localStorage for client-side persistence across pages
-      if (typeof window !== 'undefined') {
-        const existing = JSON.parse(localStorage.getItem('getplot_admin_blogs') || '[]');
-        localStorage.setItem('getplot_admin_blogs', JSON.stringify([newBlogObj, ...existing]));
-      }
-
-      success('Blog article created and published successfully.');
-      setBlogs((prev) => [newBlogObj, ...prev]);
-      setShowCreateModal(false);
-      setFormData({
-        title: '',
-        category_id: categories[0]?.id || 1,
-        excerpt: '',
-        content: '',
-        featured_image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80',
-        read_time: '5 min read',
+      await adminApi.createBlog({
+        category_id,
+        title: title.trim(),
+        excerpt: excerpt.trim(),
+        content: content.trim(),
+        featured_image: featured_image.trim() || undefined,
         is_published: true,
-        seo_title: '',
-        seo_description: '',
       });
-    } catch (err: any) {
-      error(err.message || 'Failed to create blog post.');
+      setShowCreateModal(false);
+      setFormData(emptyArticle);
+      success('Blog article published.');
+      await fetchData();
+    } catch (reason) {
+      error(reason instanceof Error ? reason.message : 'Could not publish the article.');
     } finally {
       setSubmitting(false);
     }
@@ -174,6 +147,7 @@ export default function AdminBlogPage() {
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <h3 className="text-lg font-bold text-slate-900">Publish New Real Estate Article</h3>
               <button
+                disabled={submitting}
                 onClick={() => setShowCreateModal(false)}
                 className="text-slate-400 hover:text-slate-900"
               >
@@ -194,7 +168,7 @@ export default function AdminBlogPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Category</label>
                   <select
@@ -202,21 +176,13 @@ export default function AdminBlogPage() {
                     onChange={(e) => setFormData({ ...formData, category_id: Number(e.target.value) })}
                     className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none bg-white"
                   >
+                    <option value={0} disabled>Select a category</option>
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>{c.name}</option>
                     ))}
                   </select>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Read Time</label>
-                  <input
-                    type="text"
-                    value={formData.read_time}
-                    onChange={(e) => setFormData({ ...formData, read_time: e.target.value })}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs text-slate-900 outline-none"
-                  />
-                </div>
               </div>
 
               <div>
@@ -232,7 +198,7 @@ export default function AdminBlogPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Content (Markdown / Text) *</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Article content *</label>
                 <textarea
                   rows={6}
                   required
@@ -256,7 +222,8 @@ export default function AdminBlogPage() {
               <div className="pt-4 flex justify-end gap-3">
                 <button
                   type="button"
-                  onClick={() => setShowCreateModal(false)}
+                  disabled={submitting}
+                onClick={() => setShowCreateModal(false)}
                   className="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700"
                 >
                   Cancel
