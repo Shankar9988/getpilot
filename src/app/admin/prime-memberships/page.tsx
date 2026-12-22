@@ -30,8 +30,8 @@ interface PrimeSubscriber {
 
 const initialPlans: PrimePlanConfig[] = [
   { id: 'free', name: 'Free', price: '₹ 0', originalPrice: '', discountBadge: 'Standard', limit: 'Max 2 Listings', validity: '1 Year' },
-  { id: 'basic', name: 'Basic', price: '₹ 199', originalPrice: '₹ 398', discountBadge: '50% Off', limit: 'Max 10 Listings', validity: '1 Year' },
-  { id: 'pro', name: 'Pro', price: '₹ 499', originalPrice: '₹ 998', discountBadge: '50% Off', limit: 'Unlimited Listings', validity: '1 Year', isRecommended: true },
+  { id: 'basic', name: 'Basic', price: '₹ 99', originalPrice: '', discountBadge: '', limit: 'Max 10 Listings', validity: '3 Months' },
+  { id: 'pro', name: 'Pro', price: '₹ 199', originalPrice: '', discountBadge: '', limit: 'Unlimited Listings', validity: '6 Months', isRecommended: true },
 ];
 
 const initialSubscribers: PrimeSubscriber[] = [

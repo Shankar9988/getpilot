@@ -7,6 +7,7 @@ import PropertyGallery from '@/components/property/PropertyGallery';
 import PropertyAmenities from '@/components/property/PropertyAmenities';
 import MoreDetailsSection from '@/components/property/MoreDetailsSection';
 import PropertyReviewsSection from '@/components/property/PropertyReviewsSection';
+import { contactMobile, contactMobileHref } from '@/lib/contact-details';
 import InquiryForm from '@/components/property/InquiryForm';
 import PropertyCard from '@/components/property/PropertyCard';
 import PriceDisplay from '@/components/common/PriceDisplay';
@@ -53,6 +54,7 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
   const [loading, setLoading] = useState(true);
   const [notFoundState, setNotFoundState] = useState(false);
   const [showPhone, setShowPhone] = useState(false);
+  const sellerPhone = property?.seller?.phone?.trim();
 
   useEffect(() => {
     let isMounted = true;
@@ -365,7 +367,7 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
                       <CheckCircle2 className="w-4 h-4 text-[#204d9d] fill-purple-100" />
                     </div>
                     <p className="text-xs font-bold text-slate-600 tracking-wider">
-                      {showPhone ? property.seller.phone || '+91 98765 01234' : `+91-${getMaskedPhone(property.seller.phone)}`}
+                      {showPhone ? sellerPhone : sellerPhone ? `+91-${getMaskedPhone(sellerPhone)}` : 'Contact Shreeji Plot for assistance'}
                     </p>
                   </div>
 
@@ -376,7 +378,7 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
                   )}
 
                   <div className="pt-2">
-                    {!showPhone ? (
+                    {sellerPhone && !showPhone ? (
                       <button
                         onClick={() => setShowPhone(true)}
                         className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-extrabold text-sm shadow-md shadow-purple-500/25 transition-all active:scale-[0.99] cursor-pointer"
@@ -385,11 +387,11 @@ export default function PropertyDetailClient({ slug }: PropertyDetailClientProps
                       </button>
                     ) : (
                       <a
-                        href={`tel:${property.seller.phone || '+919876501234'}`}
+                        href={sellerPhone ? `tel:${sellerPhone}` : contactMobileHref}
                         className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-md transition-all active:scale-[0.99]"
                       >
                         <Phone className="w-4 h-4" />
-                        <span>Call {property.seller.phone || '+91 98765 01234'}</span>
+                        <span>{sellerPhone ? `Call ${sellerPhone}` : `Call Shreeji Plot ${contactMobile}`}</span>
                       </a>
                     )}
                   </div>

@@ -3,11 +3,11 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
+import { contactMobile, contactMobileHref } from '@/lib/contact-details';
 import Breadcrumbs from '@/components/common/Breadcrumbs';
 
 const emails = ['contact@shreejiplot.in', 'suppor@shreejiplot.in'];
-const mobile = '+91-9462732714';
-const address = 'Vatsal Tower, The Elysian, Jyotibha Rao College Circle, Sunder Singh Bhandari Nagar, Ganesh Nagar, Ramnagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302019';
+const address = 'Vatsal Tower, The Elysian, Ganesh Nagar, Ramnagar, Jaipur, Rajasthan 302019';
 const input = 'w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-blue-700 focus:outline-none';
 const panel = 'rounded-2xl border border-slate-200 bg-white p-6';
 
@@ -73,8 +73,8 @@ export default function ContactPage() {
                 <Mail className="size-4 shrink-0 text-amber-300" aria-hidden="true" /> {email}
               </a>
             ))}
-            <a href="tel:+919462732714" className="flex items-center gap-2 text-sm hover:underline">
-              <Phone className="size-4 shrink-0 text-amber-300" aria-hidden="true" /> {mobile}
+            <a href={contactMobileHref} className="flex items-center gap-2 text-sm hover:underline">
+              <Phone className="size-4 shrink-0 text-amber-300" aria-hidden="true" /> {contactMobile}
             </a>
           </section>
           <section className={`${panel} space-y-3`}>

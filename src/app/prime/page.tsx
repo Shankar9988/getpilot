@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { contactMobile, contactMobileHref } from '@/lib/contact-details';
 import { Crown, Check, X, PhoneCall, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
@@ -11,9 +12,9 @@ export default function PrimeMembershipPage() {
   const [selectedPlan, setSelectedPlan] = useState<'free' | 'basic' | 'pro'>('pro');
 
   const plans = {
-    free: { name: 'Free', price: '₹ 0', original: '', discount: '', limit: 'Max 2 Listings', validity: '1 Year' },
-    basic: { name: 'Basic', price: '₹ 199', original: '₹ 398', discount: '50% Off', limit: 'Max 10 Listings', validity: '1 Year' },
-    pro: { name: 'Pro', price: '₹ 499', original: '₹ 998', discount: '50% Off', limit: 'Unlimited Listings', validity: '1 Year' },
+    free: { name: 'Free', price: '₹ 0', limit: '2 Listings', validity: '1 Year (12 Months)' },
+    basic: { name: 'Basic', price: '₹ 99', limit: '10 Listings', validity: '3 Months' },
+    pro: { name: 'Pro', price: '₹ 199', limit: 'Unlimited Listings', validity: '6 Months' },
   };
 
   return (
@@ -66,9 +67,9 @@ export default function PrimeMembershipPage() {
             {/* Row 1: Property Listings Limit */}
             <div className="grid grid-cols-4 p-5 hover:bg-purple-50/40 transition-colors">
               <div className="font-semibold text-slate-900">Max Property Listings Allowed</div>
-              <div className="text-center font-bold text-slate-600">2 Listings</div>
-              <div className="text-center font-extrabold text-purple-800">10 Listings</div>
-              <div className="text-center font-black text-amber-600">Unlimited Listings</div>
+              <div className="text-center font-bold text-slate-600">{plans.free.limit}</div>
+              <div className="text-center font-extrabold text-purple-800">{plans.basic.limit}</div>
+              <div className="text-center font-black text-amber-600">{plans.pro.limit}</div>
             </div>
 
             {/* Row 2: Unlock Owner Direct Contacts */}
@@ -90,9 +91,9 @@ export default function PrimeMembershipPage() {
             {/* Row 4: Plan Validity */}
             <div className="grid grid-cols-4 p-5 hover:bg-purple-50/40 transition-colors">
               <div className="font-semibold text-slate-900">Plan Validity</div>
-              <div className="text-center text-slate-500">1 Year (12 Months)</div>
-              <div className="text-center text-slate-500">1 Year (12 Months)</div>
-              <div className="text-center font-bold text-amber-700">1 Year (12 Months)</div>
+              <div className="text-center text-slate-500">{plans.free.validity}</div>
+              <div className="text-center text-slate-500">{plans.basic.validity}</div>
+              <div className="text-center font-bold text-amber-700">{plans.pro.validity}</div>
             </div>
           </div>
 
@@ -111,7 +112,7 @@ export default function PrimeMembershipPage() {
                 <div>
                   <div className="text-xs font-bold text-slate-500 uppercase">FREE</div>
                   <div className="text-2xl font-black text-slate-900">₹ 0</div>
-                  <div className="text-[11px] text-slate-500 font-medium">2 Property Listings</div>
+                  <div className="text-[11px] text-slate-500 font-medium">{plans.free.limit} · {plans.free.validity}</div>
                 </div>
                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${selectedPlan === 'free' ? 'border-[#204d9d] bg-[#204d9d] text-white' : 'border-slate-300'}`}>
                   {selectedPlan === 'free' && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -130,13 +131,11 @@ export default function PrimeMembershipPage() {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-black text-purple-900 uppercase">BASIC</span>
-                    <span className="text-[10px] font-extrabold text-purple-800 bg-purple-100 px-2 py-0.5 rounded-full border border-purple-200">50% Off</span>
                   </div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-slate-900">₹ 199</span>
-                    <span className="text-xs text-slate-400 line-through">₹ 398</span>
+                    <span className="text-2xl font-black text-slate-900">{plans.basic.price}</span>
                   </div>
-                  <div className="text-[11px] text-slate-500 font-medium">10 Property Listings</div>
+                  <div className="text-[11px] text-slate-500 font-medium">{plans.basic.limit} · {plans.basic.validity}</div>
                 </div>
                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${selectedPlan === 'basic' ? 'border-[#204d9d] bg-[#204d9d] text-white' : 'border-slate-300'}`}>
                   {selectedPlan === 'basic' && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -159,13 +158,11 @@ export default function PrimeMembershipPage() {
                 <div>
                   <div className="flex items-center gap-2 pt-1">
                     <span className="text-xs font-black text-amber-700 uppercase">PRO</span>
-                    <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">50% Off</span>
                   </div>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-2xl font-black text-slate-900">₹ 499</span>
-                    <span className="text-xs text-slate-400 line-through">₹ 998</span>
+                    <span className="text-2xl font-black text-slate-900">{plans.pro.price}</span>
                   </div>
-                  <div className="text-[11px] text-amber-800 font-extrabold">Unlimited Listings</div>
+                  <div className="text-[11px] text-amber-800 font-extrabold">{plans.pro.limit} · {plans.pro.validity}</div>
                 </div>
                 <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${selectedPlan === 'pro' ? 'border-amber-500 bg-amber-500 text-white' : 'border-slate-300'}`}>
                   {selectedPlan === 'pro' && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -179,7 +176,7 @@ export default function PrimeMembershipPage() {
                 href="/contact"
                 className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#123776] via-[#2454a8] to-[#102d68] hover:opacity-95 text-white font-extrabold text-sm shadow-xl flex items-center justify-center gap-3 transition-all active:scale-[0.98] cursor-pointer"
               >
-                <span>Ask about {plans[selectedPlan].name} ({plans[selectedPlan].price})</span>
+                <span>Ask about {plans[selectedPlan].name} ({plans[selectedPlan].price} / {plans[selectedPlan].validity})</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -194,7 +191,7 @@ export default function PrimeMembershipPage() {
             </div>
             <div>
               <h4 className="text-sm font-bold text-slate-900">Have any queries?</h4>
-              <p className="text-xs text-slate-500">We&apos;re here to assist you! Talk to our Experts at <span className="text-slate-900 font-bold">+91-98765 01234</span></p>
+              <p className="text-xs text-slate-500">We&apos;re here to assist you! Talk to our Experts at <a href={contactMobileHref} className="font-bold text-slate-900 hover:underline">{contactMobile}</a></p>
             </div>
           </div>
 

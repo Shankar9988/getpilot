@@ -159,7 +159,7 @@ export default function InquiryForm({
             <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
             <input
               type="tel"
-              placeholder="e.g. +91 98765 43210"
+              placeholder="Enter your mobile number"
               {...register('phone')}
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 focus:border-[#204d9d] focus:ring-1 focus:ring-[#204d9d] text-sm text-slate-900 transition-colors"
             />
